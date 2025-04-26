@@ -1,0 +1,245 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello MainController!{% endblock %}
+
+{% block body %}
+    <link>
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+    <header>
+        <div class="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
+                    <div>
+                        <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
+                        </a>
+                    </div>
+
+                    <ul class="nav col-12 col-md-auto justify-content-center">
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+
+                        <!-- Account Offcanvas -->
+                        <div class="offcanvas offcanvas-start text-bg-white d-flex flex-column rounded-4"
+                             data-bs-scroll="true" tabindex="-1"
+                             id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                <h4 class="mb-0 head-text text-black">
+
+                                </h4>
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                <div class="head-text text-black">
+                                    <div id="cart-items" class="text-center">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Shopping Cart Button (Always Visible) -->
+                        <button class="btn bg-transparent border border-0" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar"
+                                aria-label="Toggle navigation">
+                            <h2><i class="bi bi-cart text-light"></i></h2>
+                        </button>
+
+                        <!-- Shopping Cart Offcanvas -->
+                        <div class="offcanvas offcanvas-end text-bg-white d-flex flex-column rounded-4" tabindex="-1"
+                             id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+                            <!-- Summary Section -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+                        <div class="col-md-3 ">
+                            <img src="https://www.wbtuning.nl/c/51-category_default/carter.jpg"
+                                 class="img-fluid rounded-start" alt="...">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Carterset, braces en toebehoren voor Gilera & Piaggio 125cc 180cc
+                                    2 takt</h5>
+                                <p class="card-text">Upgrade uw Gilera of Piaggio 125cc 180cc 2-takt motorscooter met
+                                    onze hoogwaardige carter sets, braces en accessoires. Verbeter de prestaties en
+                                    duurzaamheid van uw motorscooter met onze hoogwaardige onderdelen. Ontketen de
+                                    kracht van uw motorfiets met onze cartersets, braces en accessoires. Ervaar alleen
+                                    het beste met WBTuning
+                                </p>
+                                <a href="#text">
+                                    <button type="button" class="head-text btn btn btn-secondary">LEES MEER</button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-5 m-5">
+            <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);"
+                 aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_main') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Carter</li>
+                </ol>
+            </nav>
+            <h2 class="head-text text-black">Subcategorieën</h2>
+            <hr>
+
+            <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
+
+                <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3 " style="width: 18rem;">
+
+                        <img src="https://www.wbtuning.nl/c/127-category_default/cartersets.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Cartersets</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/128-category_default/kickstartdeksels.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Kickstartdeksels</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/129-category_default/waterpomp.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Waterpomp</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/130-category_default/oliepomp.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Oliepomp</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/155-category_default/braces.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Braces</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/156-category_default/kickstart-delen.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Benzinefilters</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/106-category_default/luchtfilters.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Kickstart delen</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/157-category_default/standaard-paddocks.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Standaard & Paddocks</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/194-category_default/startmotor.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Startmotor</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/131-category_default/carters-toebehoren.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Carters toebehoren</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+
+                        <div class="card-body" id="text">
+
+                            <p class="card-text text-center text-black">Als u uw Gilera of Piaggio 125cc 180cc 2-takt
+                                motorscooter naar een hoger niveau wilt tillen, bent u bij ons aan het juiste adres.
+                                Onze hoogwaardige carter onderdelen, braces en accessoires zijn ontworpen om de
+                                prestaties en duurzaamheid van uw motorscooter te verbeteren, zodat u het meeste uit uw
+                                rit kunt halen.</p>
+                            <br>
+
+                            <p class="card-text text-center text-black">Wij bieden een breed scala aan braces, carter
+                                onderdelen en accessoires om aan uw behoeften en budget te voldoen. Of u nu op zoek bent
+                                naar een complete carter set of alleen een brace, wij hebben alles wat u nodig heeft om
+                                de klus te klaren. Onze producten zijn gemaakt van de hoogste kwaliteit materialen om
+                                langdurige duurzaamheid en prestaties te garanderen.</p>
+                            <br>
+
+                            <p class="card-text text-center text-black">Onze carter onderdelen, braces en accessoires
+                                zijn ontworpen om het vermogen, de snelheid en de algemene prestaties van uw motorfiets
+                                te verbeteren. Met onze hoogwaardige onderdelen kunt u een soepelere werking, minder
+                                trillingen en een beter rijgedrag verwachten. Bovendien zijn onze producten eenvoudig te
+                                installeren, zodat u uw motorscooter in een mum van tijd kunt upgraden.</p>
+                            <br>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

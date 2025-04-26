@@ -1,0 +1,230 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello MainController!{% endblock %}
+
+{% block body %}
+    <link>
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+    <header>
+        <div class="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
+                    <div>
+                        <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
+                        </a>
+                    </div>
+
+                    <ul class="nav col-12 col-md-auto justify-content-center">
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+
+                        <!-- Account Offcanvas -->
+                        <div class="offcanvas offcanvas-start text-bg-white d-flex flex-column rounded-4"
+                             data-bs-scroll="true" tabindex="-1"
+                             id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                <h4 class="mb-0 head-text text-black">
+
+                                </h4>
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                <div class="head-text text-black">
+                                    <div id="cart-items" class="text-center">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Shopping Cart Button (Always Visible) -->
+                        <button class="btn bg-transparent border border-0" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar"
+                                aria-label="Toggle navigation">
+                            <h2><i class="bi bi-cart text-light"></i></h2>
+                        </button>
+
+                        <!-- Shopping Cart Offcanvas -->
+                        <div class="offcanvas offcanvas-end text-bg-white d-flex flex-column rounded-4" tabindex="-1"
+                             id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+                            <!-- Summary Section -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+                        <div class="col-md-3 ">
+                            <img src="https://www.wbtuning.nl/c/44-category_default/variateur-en-v-snaren.jpg"
+                                 class="img-fluid rounded-start" alt="...">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Overbrenging voor je Piaggio 125 - 180cc kopen?</h5>
+                                <p class="card-text">De overbrenging van een scooter bestaat uit een variateur, een
+                                    koppeling en een eindvertraging en werkt ongeveer als de versnellingen van een
+                                    fiets. De variateur is het hart van de overbrenging en regelt de
+                                    overbrengingsverhouding tussen de krukas en de eindvertraging. De koppeling zorgt
+                                    ervoor dat de motor niet afslaat bij stilstand en dat je soepel kunt optrekken. De
+                                    eindvertraging zorgt ervoor dat het achterwiel van de scooter op de juiste snelheid
+                                    draait.</p>
+                                <a href="#text">
+                                    <button type="button" class="head-text btn btn btn-secondary">LEES MEER</button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-5 m-5">
+            <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);"
+                 aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_main') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Overbrenging</li>
+                </ol>
+            </nav>
+            <h2 class="head-text text-black">Subcategorieën</h2>
+            <hr>
+
+            <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
+
+                <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3 " style="width: 18rem;">
+
+                        <img src="https://www.wbtuning.nl/c/109-category_default/variateuren.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Variateuren</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/110-category_default/v-snaren.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">V-snaren</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/111-category_default/rollensets.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Rollensets</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/112-category_default/halfpoulie.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Halfpoulie</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/113-category_default/shimsets.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Shimsets</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/114-category_default/variateur-en-v-snaren-toebehoren.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Variateur en v-snaren toebehoren</h5>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+
+                        <div class="card-body" id="text">
+                            <h5 class="head-text card-title text-center text-black">Hoe werkt een variateur?</h5>
+                            <p class="card-text text-center text-black">De variateur bestaat uit twee poelies en
+                                rolletjes. Zodra de bestuurder gas geeft, worden de rolletjes in de variateur door de
+                                centrifugale kracht naar buiten geduwd. Hierdoor schuiven de poelies naar elkaar toe,
+                                waardoor de v-snaar die tussen de poelies loopt van binnen naar buiten loopt. De
+                                variateur fungeert in feite als een automatische versnellingsbak, en zorgt ervoor dat
+                                een scooter relatief hoge snelheden kan behalen zonder dat de bestuurder hoeft te
+                                schakelen. Daarnaast zorgt de variateur ervoor dat de scooter op iedere snelheid genoeg
+                                kracht kan leveren.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">Hoe werkt een koppeling</h5>
+                            <p class="card-text text-center text-black">De koppeling van een scooter is een automatische
+                                koppeling. Dit betekent dat de bestuurder de koppeling niet handmatig hoeft te
+                                activeren; dit gebeurt automatisch zodra de bestuurder gas geeft. Hierdoor verschilt
+                                deze aanzienlijk van de koppeling van bijvoorbeeld een auto of een motorfiets. De
+                                koppeling staat in verbinding met de variateur via een v-snaar. Om de werking van de
+                                koppeling geheel te begrijpen is het handig om enige kennis op te doen over de werking
+                                van een variateur. Zodra de bestuurder gas geeft, worden de poelies van de variateur
+                                tegen elkaar geduwd, waardoor de v-snaar naar buiten wordt geduwd. Hierdoor heeft de
+                                v-snaar bij de koppeling minder ruimte en trekt deze de poelies van de koppeling uit
+                                elkaar. Doordat deze uit elkaar worden geduwd door de v-snaar wordt de koppeling
+                                ‘geactiveerd’ en is de achteras effectief verbonden met de krukas.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">Hoe werkt een v-snaar?</h5>
+                            <p class="card-text text-center text-black">De V-snaar zorgt voor de overbrenging van
+                                vermogen tussen de variateur en de achterpoelies. V-snaren zijn in verschillende lengtes
+                                en breedtes leverbaar afhankelijk per motortype. De v-snaar is een tandriem die de
+                                versnelling bepaalt. Deze zorgt ervoor dat het motorblok en de wielen in een bepaalde
+                                stand blijven, bijvoorbeeld als je langzaam rijdt en stopt. De functie van de v-snaar is
+                                om de versnelling te regelen.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">Hoe werkt een half-poulie /
+                                starterkrans?</h5>
+                            <p class="card-text text-center text-black">De half-poulie of starterkrans is een onderdeel
+                                van de scooter dat zich bevindt achter of voor de variateur. Het is een tandwiel dat
+                                ervoor zorgt dat de motor kan worden gestart. De starterkrans is verbonden met de krukas
+                                van de motor en wordt aangedreven door de startmotor. Wanneer de startmotor draait,
+                                draait ook de starterkrans mee en wordt de motor in beweging gezet. Bij een Piaggio
+                                motorblok is de starterkrans geïntegreerd in de half-poulie. Een half-poulie is een
+                                loopschijf waar de v-snaar op draait.</p>
+
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

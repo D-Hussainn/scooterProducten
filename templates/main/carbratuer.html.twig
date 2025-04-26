@@ -1,0 +1,250 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello MainController!{% endblock %}
+
+{% block body %}
+    <link>
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+    <header>
+        <div class="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
+                    <div>
+                        <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
+                        </a>
+                    </div>
+
+                    <ul class="nav col-12 col-md-auto justify-content-center">
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+
+                        <!-- Account Offcanvas -->
+                        <div class="offcanvas offcanvas-start text-bg-white d-flex flex-column rounded-4"
+                             data-bs-scroll="true" tabindex="-1"
+                             id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                <h4 class="mb-0 head-text text-black">
+
+                                </h4>
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                <div class="head-text text-black">
+                                    <div id="cart-items" class="text-center">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Shopping Cart Button (Always Visible) -->
+                        <button class="btn bg-transparent border border-0" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar"
+                                aria-label="Toggle navigation">
+                            <h2><i class="bi bi-cart text-light"></i></h2>
+                        </button>
+
+                        <!-- Shopping Cart Offcanvas -->
+                        <div class="offcanvas offcanvas-end text-bg-white d-flex flex-column rounded-4" tabindex="-1"
+                             id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+                            <!-- Summary Section -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+                        <div class="col-md-3 ">
+                            <img src="https://www.wbtuning.nl/c/42-category_default/carburateur-en-inlaat.jpg"
+                                 class="img-fluid rounded-start" alt="...">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Carburateurs, membraan en verschillende inlaat adapters voor
+                                    Gilera & Piaggio 125cc 180cc 2 takt</h5>
+                                <p class="card-text">In de wereld van motors en scooters spelen inlaat onderdelen een
+                                    cruciale rol in de prestaties van het voertuig. Ze zijn verantwoordelijk voor het
+                                    aanvoeren van de lucht en benzine van de motor en daarom is het van belang om te
+                                    kiezen voor kwalitatief hoogwaardige carburateurs, membranen en bijbehorende inlaat
+                                    adapters. Als je op zoek bent naar de beste kwaliteit inlaat voor Gilera Piaggio 125
+                                    180cc 2 takt motor of scooter, dan vind je in ons assortiment producten van de</p>
+                                <a href="#text">
+                                    <button type="button" class="head-text btn btn btn-secondary">LEES MEER</button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-5 m-5">
+            <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);"
+                 aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_main') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Carburateur en inlaat</li>
+                </ol>
+            </nav>
+            <h2 class="head-text text-black">Subcategorieën</h2>
+            <hr>
+
+            <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
+
+                <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3 " style="width: 18rem;">
+
+                        <img src="https://www.wbtuning.nl/c/100-category_default/carburateurs.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Carburateurs</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/101-category_default/spruitstukken.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Spruitstukken</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/102-category_default/membranen.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Membranen</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/103-category_default/inlaat-adapters.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Inlaat adapters</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/104-category_default/sproeiers.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Sproeiers</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/105-category_default/benzinefilters.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Benzinefilters</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/106-category_default/luchtfilters.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Luchtfilters</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/107-category_default/benzinekranen.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Benzinekranen</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/108-category_default/carburateur-en-inlaat-toebehoren.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Carburateur en inlaat toebehoren</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+
+                        <div class="card-body" id="text">
+                            <h5 class="head-text card-title text-center text-black">Inlaat Piaggio 125-180cc:
+                                topkwaliteit van TOP merken</h5>
+                            <p class="card-text text-center text-black">De inlaat onderdelen van WBTuning zijn
+                                kwalitatief hoogwaardige onderdelen voor Piaggio 125-180cc motor(scooters). Deze inlaat
+                                onderdelen van WBTuning staan bekend om de hoge kwaliteit en betrouwbaarheid van hun
+                                producten, wat ze populair maakt onder scooter- en motor liefhebbers. WBTuning's inlaat
+                                producten zijn geschikt voor verschillende modellen en merken waaronder Piaggio's uit de
+                                125-180cc categorie.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">HT Parts inlaat: de beste optie voor
+                                tuning</h5>
+                            <p class="card-text text-center text-black">Als je op zoek bent naar inlaat producten om je
+                                Piaggio 125-180cc motor of scooter te tunen, dan is HT Parts een uitstekende keuze. Het
+                                Nederlandse bedrijf met een productie bedrijf in Zevenbergschen Hoek is gespecialiseerd
+                                in het maken van hoogwaardige onderdelen voor de tuningmarkt. Hun inlaat producten voor
+                                Piaggio's zijn dan ook van topkwaliteit. Ze bieden uitstekende prestaties en zijn de
+                                perfecte match voor zowel originele als getunede cilinders, ongeacht het vermogen. HT
+                                producten voldoen aan alle eisen en zijn een fijne keuze van hoge kwaliteit voor met
+                                name getunede motoren.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">Keihin & Polini carburateur:
+                                professionele kwaliteit</h5>
+                            <p class="card-text text-center text-black">Keihin & Polini zijn een gerespecteerde merken
+                                dat zich richt op het produceren van onderdelen en accessoires voor motors en scooters.
+                                Ondanks hun lange bestaan is het een modern bedrijf dat continu investeert in nieuwe
+                                technologieën. Door de ontwikkeling van nieuwe producten en focus op kwaliteit behoren
+                                Keihin & Polini tot een van de meest gerenommeerde bedrijven op de Europese markt voor
+                                het maken van carburateurs voor Piaggio 125-180cc scooters en motoren.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">DDL Tuning & MMW inlaatset:
+                                vakmanschap</h5>
+                            <p class="card-text text-center text-black">DDL Tuning & MMW zijn fabrikanten en
+                                leveranciers van mechanische componenten voor scooters en motoren met de focus op de
+                                race wereld. Vakmanschap staat bij dit bedrijf voorop en dat is duidelijk te merken aan
+                                de topkwaliteit. DDL Tuning & MMW hebben veel ervaring in de race wereld en de producten
+                                die ze ontwikkelen worden ook in die wereld getest. De producten zijn dus echt ontworpen
+                                om topprestaties mee te halen.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

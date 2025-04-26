@@ -1,0 +1,207 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello MainController!{% endblock %}
+
+{% block body %}
+    <link>
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+    <header>
+        <div class="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
+                    <div>
+                        <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
+                        </a>
+                    </div>
+
+                    <ul class="nav col-12 col-md-auto justify-content-center">
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+
+                        <!-- Account Offcanvas -->
+                        <div class="offcanvas offcanvas-start text-bg-white d-flex flex-column rounded-4"
+                             data-bs-scroll="true" tabindex="-1"
+                             id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                <h4 class="mb-0 head-text text-black">
+
+                                </h4>
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                <div class="head-text text-black">
+                                    <div id="cart-items" class="text-center">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Shopping Cart Button (Always Visible) -->
+                        <button class="btn bg-transparent border border-0" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar"
+                                aria-label="Toggle navigation">
+                            <h2><i class="bi bi-cart text-light"></i></h2>
+                        </button>
+
+                        <!-- Shopping Cart Offcanvas -->
+                        <div class="offcanvas offcanvas-end text-bg-white d-flex flex-column rounded-4" tabindex="-1"
+                             id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+                            <!-- Summary Section -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+                        <div class="col-md-3 ">
+                            <img src="https://www.wbtuning.nl/c/46-category_default/ontsteking.jpg"
+                                 class="img-fluid rounded-start" alt="...">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Ontsteking voor je Piaggio 125cc 180cc kopen? CDI, Bobine tot
+                                    complete ontsteking bij WB leverbaar.</h5>
+                                <p class="card-text">Een scooter ontsteking is een elektronische ontsteking die zorgt
+                                    voor de vonk die nodig is voor de verbranding van de brandstof in de motor. Het
+                                    ontstekingssysteem bestaat voornamelijk uit een stator met spoelen waar het
+                                    vliegwiel omheen draait, een CDI-unit, een bobine en natuurlijk de bougie. Wij
+                                    hebben o.a. voor de Piaggio 125cc 180cc veel onderdelen op voorraad!</p>
+                                <a href="#text">
+                                    <button type="button" class="head-text btn btn btn-secondary">LEES MEER</button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-5 m-5">
+            <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);"
+                 aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_main') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Ontsteking</li>
+                </ol>
+            </nav>
+            <h2 class="head-text text-black">Subcategorieën</h2>
+            <hr>
+
+            <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
+
+                <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3 " style="width: 18rem;">
+
+                        <img src="https://www.wbtuning.nl/c/132-category_default/race-ontsteking.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Race ontsteking</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/133-category_default/standaard-ontsteking.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Standaard ontsteking</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/134-category_default/bougie.jpg" alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Bougie</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/135-category_default/bougiedop-bougiekabel.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Bougiedop & bougiekabel</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card  p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/136-category_default/bobine-cdi.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Bobine & CDI</h5>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="cilinder.html.twig" class="text-decoration-none d-block">
+                    <div class="card hover-card p-3" style="width: 18rem;">
+                        <img src="https://www.wbtuning.nl/c/137-category_default/ontsteking-toebehoren.jpg"
+                             alt="Image">
+                        <div class="card-body text-center">
+                            <h5 class="head-text card-title mb-0 text-black">Ontsteking toebehoren</h5>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+
+                        <div class="card-body" id="text">
+                            <h5 class="head-text card-title text-center text-black">Wat is een stator?</h5>
+                            <p class="card-text text-center text-black">Een stator is een vast onderdeel van de motor
+                                van een scooter en zorgt voor de opwekking van elektriciteit. De stator bestaat uit een
+                                aantal spoelen die om de rotor heen zijn gewikkeld. Wanneer de rotor draait, wekt dit
+                                een magnetisch veld op dat de spoelen in de stator activeert en zo elektriciteit
+                                opwekt.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">Wat is een bobine?</h5>
+                            <p class="card-text text-center text-black">Een bobine is een onderdeel van de ontsteking
+                                van een scooter. De bobine zorgt ervoor dat de spanning van de accu wordt omgezet in een
+                                hogere spanning die nodig is om de bougie te laten vonken. De bougie zorgt op zijn beurt
+                                weer voor de verbranding van de brandstof in de motor.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">Wat is een CDI?</h5>
+                            <p class="card-text text-center text-black">Een CDI (Capacitor Discharge Ignition) is een
+                                onderdeel van de ontsteking van een scooter. De CDI zorgt ervoor dat de vonk op het
+                                juiste moment wordt afgegeven aan de bougie. Dit gebeurt door middel van het opslaan van
+                                energie in een condensator en het vervolgens snel ontladen van deze energie naar de
+                                bobine.</p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
