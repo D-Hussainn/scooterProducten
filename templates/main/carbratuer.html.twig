@@ -112,89 +112,19 @@
 
             <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
 
-                <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3 " style="width: 18rem;">
+                {% for carburateur in carburateurs %}
+                    <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
+                        <div class="card hover-card p-3 " style="width: 18rem;">
 
-                        <img src="https://www.wbtuning.nl/c/100-category_default/carburateurs.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Carburateurs</h5>
+                            <img src="{{ carburateur.image }}" alt="Image">
+                            <div class="card-body text-center">
+                                <h5 class="head-text card-title mb-0 text-black">{{ carburateur.name }}</h5>
+                            </div>
                         </div>
-                    </div>
-                </a>
+                    </a>
+                {% endfor %}
 
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/101-category_default/spruitstukken.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Spruitstukken</h5>
-                        </div>
-                    </div>
-                </a>
 
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/102-category_default/membranen.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Membranen</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/103-category_default/inlaat-adapters.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Inlaat adapters</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/104-category_default/sproeiers.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Sproeiers</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/105-category_default/benzinefilters.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Benzinefilters</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/106-category_default/luchtfilters.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Luchtfilters</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/107-category_default/benzinekranen.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Benzinekranen</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/108-category_default/carburateur-en-inlaat-toebehoren.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Carburateur en inlaat toebehoren</h5>
-                        </div>
-                    </div>
-                </a>
             </div>
         </div>
         <div class="container-fluid bg-white">

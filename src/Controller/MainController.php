@@ -2,7 +2,10 @@
 
 namespace App\Controller;
 
+use App\Entity\Subcategorie;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
@@ -18,56 +21,112 @@ class MainController extends AbstractController
 
     // New route for cilinder.html.twig
     #[Route('/cilinder', name: 'app_cilinder')]
-    public function cilinder(): Response
+    public function cilinder(EntityManagerInterface $entityManager ,Request $request): Response
     {
-        return $this->render('main/cilinder.html.twig');
+        $cilinder = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'cilinder']);
+
+        return $this->render('main/cilinder.html.twig', [
+            'cilinders' => $cilinder,
+        ]);
     }
 
     #[Route('/krukas', name: 'app_krukas')]
-    public function krukas(): Response
+    public function krukas(EntityManagerInterface $entityManager ,Request $request): Response
     {
-        return $this->render('main/krukas.html.twig');
+        $krukas = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'krukas']);
+
+        return $this->render('main/krukas.html.twig', [
+            'krukas' => $krukas,
+        ]);
     }
 
     #[Route('/carbratuer', name: 'app_carbratuer')]
-    public function carbratuer(): Response
+    public function carbratuer(EntityManagerInterface $entityManager ,Request $request): Response
     {
-        return $this->render('main/carbratuer.html.twig');
+        $carbratuer = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'carburateur']);
+
+        return $this->render('main/carbratuer.html.twig', [
+            'carburateurs' => $carbratuer,
+        ]);
     }
 
     #[Route('/carter', name: 'app_carter')]
-    public function carter(): Response
+    public function carter(EntityManagerInterface $entityManager ,Request $request): Response
     {
-        return $this->render('main/carter.html.twig');
+        $carter = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'carter']);
+
+        return $this->render('main/carter.html.twig', [
+            'carter' => $carter,
+        ]);
     }
 
     #[Route('/uitlaat', name: 'app_uitlaat')]
-    public function uitlaat(): Response
+    public function uitlaat(EntityManagerInterface $entityManager ,Request $request): Response
     {
-        return $this->render('main/uitlaat.html.twig');
+        $uitlaat = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'uitlaat']);
+
+        return $this->render('main/uitlaat.html.twig', [
+            'uitlaat' => $uitlaat,
+        ]);
     }
 
     #[Route('/overbrenging', name: 'app_overbrenging')]
-    public function overbrenging(): Response
+    public function overbrenging(EntityManagerInterface $entityManager ,Request $request): Response
     {
-        return $this->render('main/overbrenging.html.twig');
+        $overbrenging = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'overbrenging']);
+
+        return $this->render('main/overbrenging.html.twig', [
+            'overbrenging' => $overbrenging,
+        ]);
     }
 
     #[Route('/ontsteking', name: 'app_ontsteking')]
-    public function ontsteking(): Response
+    public function ontsteking(EntityManagerInterface $entityManager ,Request $request): Response
     {
-        return $this->render('main/ontsteking.html.twig');
+        $ontsteking = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'ontsteking']);
+
+        return $this->render('main/ontsteking.html.twig', [
+            'ontsteking' => $ontsteking,
+        ]);
     }
 
     #[Route('/vertanding', name: 'app_vertanding')]
-    public function vertanding(): Response
+    public function vertanding(EntityManagerInterface $entityManager ,Request $request): Response
     {
-        return $this->render('main/vertanding.html.twig');
+        $vertanding = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'vertanding']);
+
+        return $this->render('main/vertanding.html.twig', [
+            'vertanding' => $vertanding,
+        ]);
     }
 
     #[Route('/frame', name: 'app_frame')]
-    public function frame(): Response
+    public function frame(EntityManagerInterface $entityManager ,Request $request): Response
     {
-        return $this->render('main/frame.html.twig');
+        $frame = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'frame']);
+
+        return $this->render('main/frame.html.twig', [
+            'frame' => $frame,
+        ]);
+    }
+
+    #[Route('/rem', name: 'app_rem')]
+    public function rem(EntityManagerInterface $entityManager ,Request $request): Response
+    {
+        $rem = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'rem']);
+
+        return $this->render('main/rem.html.twig', [
+            'rem' => $rem,
+        ]);
+    }
+
+    #[Route('/revisieset', name: 'app_revisieset')]
+    public function revisieset(EntityManagerInterface $entityManager ,Request $request): Response
+    {
+        $revisieset = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'revisieset']);
+
+        return $this->render('main/revisieset.html.twig', [
+            'revisieset' => $revisieset,
+        ]);
     }
 }
