@@ -109,83 +109,17 @@
 
             <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
 
-                <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3 " style="width: 18rem;">
+                {% for frame in frames %}
+                    <a href="{{ path('app_products', {'id': frame.id}) }}" class="text-decoration-none d-block">
+                        <div class="card hover-card p-3 " style="width: 18rem;">
 
-                        <img src="https://www.wbtuning.nl/c/56-category_default/schokbrekers.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Schokbrekers</h5>
+                            <img src="{{ frame.image }}" alt="Image">
+                            <div class="card-body text-center">
+                                <h5 class="head-text card-title mb-0 text-black">{{ frame.name }}</h5>
+                            </div>
                         </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/57-category_default/voorvork.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Voorvork</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/58-category_default/subframe-swingarm.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Subframe & swingarm</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/59-category_default/ballhoofd-stuur.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Ballhoofd & stuur</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/158-category_default/spiegels.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Spiegels</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/161-category_default/contactslot.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Contactslot</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/60-category_default/framedelen-toebehoren.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Framedelen toebehoren</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/195-category_default/valbeugels.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Valbeugels</h5>
-                        </div>
-                    </div>
-                </a>
+                    </a>
+                {% endfor %}
 
             </div>
         </div>

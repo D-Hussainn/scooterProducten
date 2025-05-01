@@ -110,53 +110,17 @@
 
             <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
 
-                <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3 " style="width: 18rem;">
+                {% for revisieset in revisiesets %}
+                    <a href="{{ path('app_products', {'id': revisieset.id}) }}" class="text-decoration-none d-block">
+                        <div class="card hover-card p-3 " style="width: 18rem;">
 
-                        <img src="https://www.wbtuning.nl/c/82-category_default/revisiesets.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Revisiesets</h5>
+                            <img src="{{ revisieset.image }}" alt="Image">
+                            <div class="card-body text-center">
+                                <h5 class="head-text card-title mb-0 text-black">{{ revisieset.name }}</h5>
+                            </div>
                         </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/83-category_default/lagers.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Lagers</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/84-category_default/keerringen.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Keerringen</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/85-category_default/rubbers.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Rubbers</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/180-category_default/o-ringen.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">O-ringen</h5>
-                        </div>
-                    </div>
-                </a>
+                    </a>
+                {% endfor %}
 
 
             </div>

@@ -109,80 +109,18 @@
 
             <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
 
-                <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3 " style="width: 18rem;">
+                {% for rem in rems %}
+                    <a href="{{ path('app_products', {'id': rem.id}) }}" class="text-decoration-none d-block">
+                        <div class="card hover-card p-3 " style="width: 18rem;">
 
-                        <img src="https://www.wbtuning.nl/c/72-category_default/remklauwen.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Remklauwen</h5>
+                            <img src="{{ rem.image }}" alt="Image">
+                            <div class="card-body text-center">
+                                <h5 class="head-text card-title mb-0 text-black">{{ rem.name }}</h5>
+                            </div>
                         </div>
-                    </div>
-                </a>
+                    </a>
+                {% endfor %}
 
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/73-category_default/remschijven.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Remschijven</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/74-category_default/remblokken.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Remblokken</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/75-category_default/remleidingen.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Remleidingen</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/76-category_default/remsegmenten.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Remsegmenten</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/77-category_default/rempompen.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Rempompen</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/162-category_default/rem-kits.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Rem kits</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/78-category_default/rem-toebehoren.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Rem toebehoren</h5>
-                        </div>
-                    </div>
-                </a>
             </div>
         </div>
 

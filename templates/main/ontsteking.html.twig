@@ -111,63 +111,17 @@
 
             <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
 
-                <a href="{{ path('app_cilinder') }}" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3 " style="width: 18rem;">
+                {% for ontsteking in ontstekings %}
+                    <a href="{{ path('app_products', {'id': ontsteking.id}) }}" class="text-decoration-none d-block">
+                        <div class="card hover-card p-3 " style="width: 18rem;">
 
-                        <img src="https://www.wbtuning.nl/c/132-category_default/race-ontsteking.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Race ontsteking</h5>
+                            <img src="{{ ontsteking.image }}" alt="Image">
+                            <div class="card-body text-center">
+                                <h5 class="head-text card-title mb-0 text-black">{{ ontsteking.name }}</h5>
+                            </div>
                         </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/133-category_default/standaard-ontsteking.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Standaard ontsteking</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/134-category_default/bougie.jpg" alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Bougie</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/135-category_default/bougiedop-bougiekabel.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Bougiedop & bougiekabel</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card  p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/136-category_default/bobine-cdi.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Bobine & CDI</h5>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="cilinder.html.twig" class="text-decoration-none d-block">
-                    <div class="card hover-card p-3" style="width: 18rem;">
-                        <img src="https://www.wbtuning.nl/c/137-category_default/ontsteking-toebehoren.jpg"
-                             alt="Image">
-                        <div class="card-body text-center">
-                            <h5 class="head-text card-title mb-0 text-black">Ontsteking toebehoren</h5>
-                        </div>
-                    </div>
-                </a>
+                    </a>
+                {% endfor %}
 
             </div>
         </div>

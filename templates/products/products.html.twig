@@ -1,0 +1,239 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello MainController!{% endblock %}
+
+{% block body %}
+    <link>
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+    <header>
+        <div class="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
+                    <div>
+                        <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
+                        </a>
+                    </div>
+
+                    <ul class="nav col-12 col-md-auto justify-content-center">
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+
+                        <!-- Account Offcanvas -->
+                        <div class="offcanvas offcanvas-start text-bg-white d-flex flex-column rounded-4"
+                             data-bs-scroll="true" tabindex="-1"
+                             id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                <h4 class="mb-0 head-text text-black">
+
+                                </h4>
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                <div class="head-text text-black">
+                                    <div id="cart-items" class="text-center">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Shopping Cart Button (Always Visible) -->
+                        <button class="btn bg-transparent border border-0" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar"
+                                aria-label="Toggle navigation">
+                            <h2><i class="bi bi-cart text-light"></i></h2>
+                        </button>
+
+                        <!-- Shopping Cart Offcanvas -->
+                        <div class="offcanvas offcanvas-end text-bg-white d-flex flex-column rounded-4" tabindex="-1"
+                             id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+                            <!-- Summary Section -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+                        <div class="col-md-3 ">
+                            <img src="https://www.wbtuning.nl/c/41-category_default/cilinder.jpg"
+                                 class="img-fluid rounded-start" alt="...">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Standaard cilinders Piaggio & Gilera</h5>
+                                <p class="card-text">Wil jij je Piaggio of Gilera scooter een boost geven? Dan is een
+                                    verse cilinder kit een uitstekende keuze. Er zijn verschillende cilinderkits
+                                    verkrijgbaar voor Piaggio en Gilera scooters. Welke cilinderkit geschikt is voor
+                                    jouw scooter, hangt af van het type scooter en het bouwjaar. Een 180cc cilinder van
+                                    WBTuning is een uitstekende manier om je Piaggio of Gilera scooter een boost te
+                                    geven. Met een nieuwe cilinderkit vergroot je het vermogen en de prestaties van je
+                                    scooter aanzienlijk.</p>
+                                <a href="#text">
+                                    <button type="button" class="head-text btn btn btn-secondary">LEES MEER</button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-5 m-5">
+            <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);"
+                 aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_main') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Cilinder</li>
+                </ol>
+            </nav>
+            <h2 class="head-text text-black">Subcategorieën</h2>
+            <hr>
+
+
+        </div>
+        <div class="container-fluid bg-white">
+            <div class="container p-5">
+                <div class="card mb-3 border border-0">
+                    <div class="row g-0">
+
+                        <div class="card-body" id="text">
+                            <h5 class="head-text card-title text-center text-black">Wat zijn Piaggio & Gilera 125cc
+                                180cc cilinders?</h5>
+                            <p class="card-text text-center text-black">Een Piaggio & Gilera 125cc 180cc cilinders
+                                cilinder is een
+                                buisvormige holte in een motor waarin een zuiger op en neer gaat. De cilinder wordt
+                                gevormd door de binnenkop en buitenkop. De binnenkop is het onderdeel dat direct
+                                contact maakt met de zuiger en de buitenkop is het buitenste onderdeel. Een
+                                cilinderkop is het onderdeel dat de toegang tot de cilinder afsluit en tevens zorgt
+                                voor de afvoer van de verbrandingsgassen.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">Piaggio & Gilera 125cc 180cc
+                                cilinders van ZIP scooterproducten</h5>
+                            <p class="card-text text-center text-black">Bij ZIP scooterproducten bieden wij Piaggio &
+                                Gilera 125cc
+                                180cc cilinders & toebehoren aan van verschillende merken, zodat je kunt kiezen voor de
+                                cilinder of die het beste bij jouw wensen past. Op basis van wat jij belangrijk vindt
+                                kan je kiezen voor een cilinders van bijvoorbeeld Malossi & Gilardoni (getuned en
+                                ongetuned). Maar ook veel losse tuning en prestaties verhogende producten van o.a. DDL
+                                Tuning, HT Parts, AVDM Tuning, Toronda en Piaggio.
+
+                                Ieder merk heeft zijn eigen kenmerken. De cilinders van DDL Tuning kunnen professioneel
+                                getuned geleverd worden, wat zorgt voor meer vermogen. HT Parts heeft cilinders met een
+                                speciaal bigbore ontwerp voor meer PK winst en ook losse hoge druk binnenkoppen voor een
+                                betere compressie. Ben je op zoek naar een sportieve uitstraling en is maximaal vermogen
+                                voor jouw niet belangrijk? De standaard ongetunde cilinders van Malossi zijn een
+                                uitstekende keuze voor de echte motorliefhebbers.</p>
+                            <br>
+                            <h5 class="head-text card-title text-center text-black">Vind de Piaggio & Gilera 125cc -
+                                180cc cilinders die je zoekt bij ZIP scooterproducten</h5>
+                            <p class="card-text text-center text-black">Bij ZIP scooterproducten hebben we Piaggio &
+                                Gilera
+                                cilinders die passen bij ieders voorkeur. Of je nu gaat voor een sportieve uitstraling,
+                                lange levensduur, goede prijs kwaliteit verhouding of originele onderdelen, bij ons vind
+                                je altijd de cilinder die aan jouw wensen voldoet.
+
+                                Heb je een vraag over Piaggio & Gilera cilinders waarvan je het antwoord niet kunt
+                                vinden of heb je hulp nodig bij je keuze? Neem dan contact met ons op en wij helpen je
+                                graag verder. Bestel vandaag nog jouw Piaggio & Gilera cilinder en ervaar het
+                                verschil.</p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="container-fluid py-5">
+        <div class="row justify-content-center">
+            <div class="col-6 col-md-2 mb-3">
+                <h5 class="head-text">Categorieën</h5>
+                <hr>
+                <ul class="nav flex-column ">
+                    <li class="nav-item mb-2 "><a href="#" class="nav-link p-0 text-white ">Cilinder</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Krukas</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Carburateur en Inlaat</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Carter</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Uitlaat</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Overbrenging</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Ontsteking</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Vertanding</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Framedelen</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Remdelen</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Revisiesets</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Onderhoud & olie</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Koppeling</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Beplating</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Cilinder buitenkop</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-2 mb-3">
+                <h5 class="head-text">Informatie</h5>
+                <hr>
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Algemene voorwaarden</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Retourneren</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Privacybeleid</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Verzendmethode & Levertijd</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Klachten</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Contacteer ons</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-2 mb-3">
+                <h5 class="head-text">Bedrijfsinformatie</h5>
+                <hr>
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Brasserskade 1</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">2612 CA Delft</a></li>
+                    <br>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">KVK: 62307363</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">BTW: NL854758331B01</a></li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">Telefoon: 085 060 1737</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-white">E-mail: info@ZIP.nl</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container">
+            <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+                <p>© 2025 Company, Inc. All rights reserved.</p>
+                <ul class="list-unstyled d-flex">
+                    <li class="ms-3"><a class="link-body-emphasis" href="#" aria-label="Instagram">
+                            <svg class="bi" width="24" height="24">
+                                <use xlink:href="#instagram"></use>
+                            </svg>
+                        </a></li>
+                    <li class="ms-3"><a class="link-body-emphasis" href="#" aria-label="Facebook">
+                            <svg class="bi" width="24" height="24">
+                                <use xlink:href="#facebook"></use>
+                            </svg>
+                        </a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+{% endblock %}

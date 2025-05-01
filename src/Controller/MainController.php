@@ -56,7 +56,7 @@ class MainController extends AbstractController
         $carter = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'carter']);
 
         return $this->render('main/carter.html.twig', [
-            'carter' => $carter,
+            'carters' => $carter,
         ]);
     }
 
@@ -66,7 +66,7 @@ class MainController extends AbstractController
         $uitlaat = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'uitlaat']);
 
         return $this->render('main/uitlaat.html.twig', [
-            'uitlaat' => $uitlaat,
+            'uitlaats' => $uitlaat,
         ]);
     }
 
@@ -76,7 +76,7 @@ class MainController extends AbstractController
         $overbrenging = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'overbrenging']);
 
         return $this->render('main/overbrenging.html.twig', [
-            'overbrenging' => $overbrenging,
+            'overbrengings' => $overbrenging,
         ]);
     }
 
@@ -86,7 +86,7 @@ class MainController extends AbstractController
         $ontsteking = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'ontsteking']);
 
         return $this->render('main/ontsteking.html.twig', [
-            'ontsteking' => $ontsteking,
+            'ontstekings' => $ontsteking,
         ]);
     }
 
@@ -96,7 +96,7 @@ class MainController extends AbstractController
         $vertanding = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'vertanding']);
 
         return $this->render('main/vertanding.html.twig', [
-            'vertanding' => $vertanding,
+            'vertandings' => $vertanding,
         ]);
     }
 
@@ -106,7 +106,7 @@ class MainController extends AbstractController
         $frame = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'frame']);
 
         return $this->render('main/frame.html.twig', [
-            'frame' => $frame,
+            'frames' => $frame,
         ]);
     }
 
@@ -116,7 +116,7 @@ class MainController extends AbstractController
         $rem = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'rem']);
 
         return $this->render('main/rem.html.twig', [
-            'rem' => $rem,
+            'rems' => $rem,
         ]);
     }
 
@@ -126,7 +126,39 @@ class MainController extends AbstractController
         $revisieset = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'revisieset']);
 
         return $this->render('main/revisieset.html.twig', [
-            'revisieset' => $revisieset,
+            'revisiesets' => $revisieset,
         ]);
     }
+
+    #[Route('/onderhoud', name: 'app_onderhoud')]
+    public function onderhoud(EntityManagerInterface $entityManager ,Request $request): Response
+    {
+        $onderhoud = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'onderhoud']);
+
+        return $this->render('main/onderhoud.html.twig', [
+            'onderhouds' => $onderhoud,
+        ]);
+    }
+
+    #[Route('/koppeling', name: 'app_koppeling')]
+    public function koppeling(EntityManagerInterface $entityManager ,Request $request): Response
+    {
+        $koppeling = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'koppeling']);
+
+        return $this->render('main/koppeling.html.twig', [
+            'koppelings' => $koppeling,
+        ]);
+    }
+
+    #[Route('/beplating', name: 'app_beplating')]
+    public function beplating(EntityManagerInterface $entityManager ,Request $request): Response
+    {
+        $beplating = $entityManager->getRepository(Subcategorie::class)->findBy(['category' => 'beplating']);
+
+        return $this->render('main/beplating.html.twig', [
+            'beplatings' => $beplating,
+        ]);
+    }
+
+
 }
