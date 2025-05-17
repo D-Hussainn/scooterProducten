@@ -1,0 +1,188 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello ContactController!{% endblock %}
+
+{% block body %}
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+    <header class="sticky-top">
+        <div class="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
+                    <div>
+                        <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
+                        </a>
+                    </div>
+
+                    <ul class="nav col-12 col-md-auto justify-content-center">
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
+                        <li><a href="{{ path('app_contact') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+
+                        <!-- Account Offcanvas -->
+                        <div class="offcanvas offcanvas-start text-bg-white d-flex flex-column rounded-4"
+                             data-bs-scroll="true" tabindex="-1"
+                             id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                <h4 class="mb-0 head-text text-black">
+                                    {% if app.user %}
+                                        {% if app.user.pfp is not empty %}
+                                            <img class="rounded-circle mx-auto" style="width: 80px;"
+                                                 src="{{ asset(app.user.pfp) }}" alt="">
+                                        {% else %}
+                                            <img class="rounded-circle mx-auto" style="width: 80px;"
+                                                 src="{{ asset('img/account.png') }}" alt="Default Profile">
+                                        {% endif %}
+                                        &nbsp;
+                                        {{ app.user.firstName }} {{ app.user.lastName }}
+                                    {% else %}
+                                        Guest Account
+                                    {% endif %}
+                                </h4>
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                <div class="head-text text-black">
+                                    <div id="cart-items" class="text-center">
+                                        {% if app.user %}
+                                            <!-- Show user name when logged in -->
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
+                                                    Orders</a>
+                                            </div>
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
+                                                    Account</a>
+                                            </div>
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Logout</a>
+                                            </div>
+                                        {% else %}
+                                            <img src="{{ asset('img/account.png') }}" style="width: 200px;" alt="">
+                                            <a href="{{ path('app_main') }}">
+                                                <button class="btn btn-warning checkout-btn w-100 mb-3">Login</button>
+                                            </a>
+                                            <a href="{{ path('app_main') }}">
+                                                <button class="btn btn-warning checkout-btn w-100 mb-3">Sign up</button>
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+
+        <div class="container bg-white p-5">
+            <div class="row featurette">
+
+
+                <div>
+                    <div class="container">
+                        <div class="d-flex justify-content-center">
+                            <h1 class="head-text text-black">OVER ONS</h1>
+                        </div>
+                        <br>
+                        <br>
+                        <div class="text-center text-black">
+                            <p>Bij ZIP Scooter Producten vinden we dat elke scooterrijder recht heeft op
+                                kwaliteitsonderdelen zonder de hoofdprijs te betalen! Daarom zetten wij ons in om de
+                                beste selectie ZIP scooteronderdelen aan te bieden voor de scherpste prijzen.
+                                <br>
+                                <br>
+                                Wij werken alleen met hoogwaardige en betrouwbare onderdelen, zodat jouw scooter soepel
+                                blijft rijden en er top uitziet. Of je nu op zoek bent naar prestatie-upgrades,
+                                vervangingsonderdelen of stijlvolle accessoires – bij ons vind je alles wat je nodig
+                                hebt om jouw scooter naar een hoger niveau te tillen.
+                                <br>
+                                <br>
+                                Topkwaliteit, scherpe prijzen en een echte passie voor scooters – dát is waar ZIP
+                                Scooter Producten voor staat. Ervaar het zelf vandaag nog!</p>
+                        </div>
+                        <br>
+                        <hr>
+                        <br>
+                        <div class="d-flex justify-content-center">
+                            <h1 class="head-text text-black">CONTACT</h1>
+                        </div>
+                        <br>
+                        <div class="text-center text-black">
+                            <p>
+                                Contact Us – ZIP scooter producten
+                                <br>
+                                <br>
+                                📍 Bezoek ons: [Brasserskade 1] <br>
+                                📞 Bel ons: [+31 06984532] <br>
+                                📧 Mail ons: [zipscooterproducten@gmail.com] <br>
+                                🌍 Volg ons: [ZIP_SP] <br>
+                                <br>
+                                <br>
+                                Op zoek naar scooteronderdelen? Wacht niet langer! Neem vandaag nog contact met ons op
+                                en wij zorgen dat jij snel weer de weg op kunt!
+                                🏍️🔧
+                            </p>
+                        </div>
+                        <hr>
+                        <br>
+                        <div class="d-flex justify-content-center">
+                            <h1 class="head-text text-black">WAAR VIND JE ONS?</h1>
+                        </div>
+                        <br>
+                        <div class="text-center text-black">
+                            <p>
+                                Op zoek naar de beste ZIP scooteronderdelen voor de beste prijs? Je vindt ZIP Scooter Producten gewoon hier! We zijn gemakkelijk te bereiken op Brasserskade 1, dus kom gerust langs voor al je scooterbenodigdheden.
+                                <br>
+                                <br>
+                                Of je nu onderdelen komt ophalen, advies nodig hebt, of gewoon even wilt rondkijken – we staan altijd klaar om je te helpen met kwalitatieve, betaalbare scooterproducten.
+                                <br>
+                                <br>
+                                📍 Bezoek ons op: Brasserskade 1<br>
+                                🕒 Openingstijden:
+                            <ul class="nav flex-column">
+                                <li class="nav-item mb-2">• Mon 8:00 - 17:30</li>
+                                <li class="nav-item mb-2">• Tue 8:00 - 17:30</li>
+                                <li class="nav-item mb-2">• Wed 8:00 - 17:30</li>
+                                <li class="nav-item mb-2">• Thu 8:00 - 17:30</li>
+                                <li class="nav-item mb-2">• Fri 8:00 - 17:30</li>
+                                <li class="nav-item mb-2">• Sat 8:00 - 12:00</li>
+                                <li class="nav-item mb-2">• Sun - CLOSED</li>
+                            </ul>
+
+                            <br>
+                            Kom vandaag nog langs en geef jouw scooter de upgrade die hij verdient! 🛵🔧
+                            </p>
+                        </div>
+                    </div>
+                    <div class="container">
+                        <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4910.171219570555!2d4.347268376988208!3d52.023538072866955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c5b5d776440205%3A0xe5bfa517b4fd0e71!2sBrasserskade%201%2C%202612%20CA%20Delft!5e0!3m2!1snl!2snl!4v1725306360753!5m2!1snl!2snl"
+                                width="600" height="450" style="border:0; width: 100%; height: 384px;"
+                                allowfullscreen=""
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+    </main>
+{% endblock %}

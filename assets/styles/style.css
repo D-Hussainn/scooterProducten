@@ -134,4 +134,39 @@ footer {
     width: 18rem; /* ~288px width */
     background-color: #fff;
 }
+.logo-slider {
+    overflow: hidden;
+    position: relative;
+    background: white;
+}
+
+.logo-slider-track {
+    display: flex;
+    width: calc(250px * 14); /* aantal logos × breedte (aanpassen!) */
+    animation: scroll 30s linear infinite;
+}
+
+.logo-slide {
+    width: 250px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.logo-slide img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
 
