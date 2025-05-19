@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 19, 2025 at 04:23 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Gegenereerd op: 19 mei 2025 om 20:50
+-- Serverversie: 10.4.32-MariaDB
+-- PHP-versie: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -26,10 +26,9 @@ USE `freaks`;
 -- --------------------------------------------------------
 
 --
--- Table structure for table `doctrine_migration_versions`
+-- Tabelstructuur voor tabel `doctrine_migration_versions`
 --
 
-DROP TABLE IF EXISTS `doctrine_migration_versions`;
 CREATE TABLE `doctrine_migration_versions` (
   `version` varchar(191) NOT NULL,
   `executed_at` datetime DEFAULT NULL,
@@ -37,7 +36,7 @@ CREATE TABLE `doctrine_migration_versions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
--- Dumping data for table `doctrine_migration_versions`
+-- Gegevens worden geëxporteerd voor tabel `doctrine_migration_versions`
 --
 
 INSERT INTO `doctrine_migration_versions` (`version`, `executed_at`, `execution_time`) VALUES
@@ -48,15 +47,15 @@ INSERT INTO `doctrine_migration_versions` (`version`, `executed_at`, `execution_
 ('DoctrineMigrations\\Version20250501102505', '2025-05-01 12:25:08', 13),
 ('DoctrineMigrations\\Version20250501102610', '2025-05-01 12:26:38', 12),
 ('DoctrineMigrations\\Version20250519123844', '2025-05-19 14:39:03', 27),
-('DoctrineMigrations\\Version20250519133026', '2025-05-19 15:30:32', 13);
+('DoctrineMigrations\\Version20250519133026', '2025-05-19 15:30:32', 13),
+('DoctrineMigrations\\Version20250519175528', '2025-05-19 19:55:33', 53);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `messenger_messages`
+-- Tabelstructuur voor tabel `messenger_messages`
 --
 
-DROP TABLE IF EXISTS `messenger_messages`;
 CREATE TABLE `messenger_messages` (
   `id` bigint(20) NOT NULL,
   `body` longtext NOT NULL,
@@ -70,33 +69,85 @@ CREATE TABLE `messenger_messages` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `products`
+-- Tabelstructuur voor tabel `products`
 --
 
-DROP TABLE IF EXISTS `products`;
 CREATE TABLE `products` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
   `image` varchar(255) NOT NULL,
   `brand` varchar(255) NOT NULL,
   `number` varchar(255) NOT NULL,
-  `category_id` int(11) NOT NULL
+  `category_id` int(11) NOT NULL,
+  `price` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `products`
+-- Gegevens worden geëxporteerd voor tabel `products`
 --
 
-INSERT INTO `products` (`id`, `name`, `image`, `brand`, `number`, `category_id`) VALUES
-(1, 'Cilinder PM Tuning – Pro Street 1 - 172cc – Piaggio / Gilera 125cc 180cc 2T', 'https://www.wbtuning.nl/1753-large_default/cilinder-pm-tuning-pro-street-1-172cc-piaggio-gilera-125cc-180cc-2t.jpg', ' PM Tuning', 'PMCK0009', 0);
+INSERT INTO `products` (`id`, `name`, `image`, `brand`, `number`, `category_id`, `price`) VALUES
+(1, 'Cilinder PM Tuning – Pro Street 1 - 172cc – Piaggio / Gilera 125cc 180cc 2T', 'https://www.wbtuning.nl/1753-large_default/cilinder-pm-tuning-pro-street-1-172cc-piaggio-gilera-125cc-180cc-2t.jpg', ' PM Tuning', 'PMCK0009', 1, 782.95),
+(2, 'Gilardoni Cilinder Piaggio 180cc', 'https://www.wbtuning.nl/550-large_default/gilardoni-cilinder-piaggio-180cc-origineel.jpg', 'Piaggio', '487638', 1, 310.50),
+(3, 'Malossi Cilinder Piaggio 172cc Piaggio 125-180cc', 'https://www.wbtuning.nl/548-large_default/malossi-cilinder-piaggio-172cc-piaggio-125-180cc.jpg', 'MALOSSI', '3111139', 1, 296.55),
+(4, 'Malossi Cilinder Piaggio 172cc (met kop) Piaggio 125-180cc', 'https://www.wbtuning.nl/1153-large_default/malossi-cilinder-piaggio-172cc-met-kop-piaggio-125-180cc.jpg', 'MALOSSI', '3111140', 1, 315.00),
+(5, 'Cilinder MALOSSI 172cc AC luchtgekoeld zonder kop', 'https://www.wbtuning.nl/1845-large_default/cilinder-malossi-172cc-ac-luchtgekoeld-zonder-kop-318236-.jpg', 'MALOSSI', '318236', 1, 305.10),
+(6, 'Cilinder MALOSSI 172cc AC luchtgekoeld', 'https://www.wbtuning.nl/547-large_default/cilinder-malossi-172-cc-ac-luchtgekoeld.jpg', 'MALOSSI', '318237', 1, 341.99),
+(7, 'Cilinderkit 8.1 100cc voor carter 8.1 en Malossi', 'https://www.wbtuning.nl/451-large_default/cilinderkit-81-100cc-voor-carter-81-en-malossi.jpg', 'Ottopuntouno', 'OT-NGN095', 1, 629.10),
+(8, 'Cilinder MALOSSI 94cc Testa Rossa Flange Mount - GILERA/PIAGGIO/Minarelli LC 2-takt', 'https://www.wbtuning.nl/1554-large_default/cilinder-malossi-94cc-testa-rossa-flange-mount-gilerapiaggiominarelli-lc-2-takt.jpg', 'MALOSSI', 'M3115883', 1, 431.96),
+(9, 'Cilinderkit imitatie 172cc Piaggio / Gilera 125cc - 180cc LC', 'https://www.wbtuning.nl/1456-large_default/cilinderkit-imitatie-172cc-piaggio-gilera-125cc-180cc-lc.jpg', 'Piaggio', 'JDDR1003', 1, 220.50),
+(10, 'Malossi 100cc Testa Rossa Cilinder kit - Flange mount - ø 52', 'https://www.wbtuning.nl/2229-large_default/malossi-100cc-testa-rossa-cilinder-kit-flange-mount-o-52.jpg', 'MALOSSI', '3118679', 1, 494.95),
+(11, 'Gilardoni 180cc cilinder STAGE 1 tuning', 'https://www.wbtuning.nl/2571-large_default/gilardoni-180cc-stage-1-tuning.jpg', 'RAZE', '487638-RAZE1', 2, 382.50),
+(12, 'Gilardoni 180cc cilinder STAGE 2 tuning', 'https://www.wbtuning.nl/2558-large_default/gilardoni-180cc-stage-2-tuning.jpg', 'RAZE', '487638-RAZE2', 2, 485.96),
+(13, 'Gilardoni 180cc cilinder STAGE 3 tuning', 'https://www.wbtuning.nl/2565-large_default/gilardoni-180cc-cilinder-stage-3-tuning.jpg', 'RAZE', '487638-RAZE3', 2, 575.96),
+(14, 'Malossi 172cc cilinder STAGE 1 tuning', 'https://www.wbtuning.nl/2575-large_default/malossi-172cc-cilinder-stage-1-tuning.jpg', 'RAZE', '3111139-RAZE1', 2, 449.10),
+(15, 'Malossi 172cc cilinder STAGE 2 tuning', 'https://www.wbtuning.nl/2578-large_default/malossi-172cc-cilinder-stage-2-tuning.jpg', 'RAZE', '3111139-RAZE2', 2, 530.10),
+(16, 'Malossi 172cc cilinder STAGE 3 tuning', 'https://www.wbtuning.nl/2581-large_default/malossi-172cc-cilinder-stage-3-tuning.jpg', 'RAZE', '3111139-RAZE3', 2, 611.10),
+(17, 'Malossi 172cc AC cilinder STAGE AC tuning', 'https://www.wbtuning.nl/2225-large_default/malossi-172cc-ac-cilinder-stage-ac-tuning.jpg', 'RAZE', '318237-RAZE2', 2, 539.99),
+(18, 'Zuiger 172cc maat 0 - LC & AC', 'https://www.wbtuning.nl/1019-large_default/zuiger-172cc-maat-0-lc-ac.jpg', 'MALOSSI', '348512', 3, 94.50),
+(19, 'Zuiger 172cc maat A - LC & AC', 'https://www.wbtuning.nl/1019-large_default/zuiger-172cc-maat-0-lc-ac.jpg', 'MALOSSI', '348512.A0', 3, 94.50),
+(20, 'Zuiger 172cc maat B - LC & AC', 'https://www.wbtuning.nl/1019-large_default/zuiger-172cc-maat-0-lc-ac.jpg', 'MALOSSI', '348512.B0', 3, 96.75),
+(21, 'Zuiger 172cc maat C - LC & AC', 'https://www.wbtuning.nl/1019-large_default/zuiger-172cc-maat-0-lc-ac.jpg', 'MALOSSI', '348512.C0', 3, 89.99),
+(22, 'Zuiger 172cc maat D - LC & AC', 'https://www.wbtuning.nl/1019-large_default/zuiger-172cc-maat-0-lc-ac.jpg', 'MALOSSI', '348512.D0', 3, 89.99),
+(23, 'Zuigerveerset Malossi 172cc AC & LC Piaggio 125-180CC 2T', 'https://www.wbtuning.nl/1024-large_default/zuigerveerset-malossi-172cc-ac-lc-piaggio-125-180cc-2t.jpg', 'MALOSSI', '354554', 3, 47.25),
+(24, 'Zuiger Gilardoni 180cc maat A (Cat 2 - M) Piaggio & Gilera 180CC 2T', 'https://www.wbtuning.nl/1025-large_default/zuiger-gilardoni-180cc-maat-a-cat-2-m-piaggio-gilera-180cc-2t.jpg', 'MALOSSI', '4876390002', 3, 89.10),
+(25, 'Zuiger Gilardoni 180cc maat B (Cat 3 - O)', 'https://www.wbtuning.nl/1025-large_default/zuiger-gilardoni-180cc-maat-a-cat-2-m-piaggio-gilera-180cc-2t.jpg', 'MALOSSI', '4876390003', 3, 80.99),
+(26, 'Zuiger Gilardoni 180cc maat C (Cat 4 - P)', 'https://www.wbtuning.nl/1025-large_default/zuiger-gilardoni-180cc-maat-a-cat-2-m-piaggio-gilera-180cc-2t.jpg', 'MALOSSI', '4876390004', 3, 80.99),
+(27, 'Cilinderkopset 52 slag Piaggio & Gilera 125cc - 180cc LC', 'https://www.wbtuning.nl/1816-large_default/cilinderkopset-52-slag-piaggio-gilera-125cc-180cc-lc.jpg', 'Toronda', 'TRND.030552', 4, 251.10),
+(28, 'Cilinderkopset 55 slag Piaggio & Gilera 125cc - 180cc LC', 'https://www.wbtuning.nl/1816-large_default/cilinderkopset-52-slag-piaggio-gilera-125cc-180cc-lc.jpg', 'Toronda', 'TRND.030552', 4, 242.99),
+(29, 'HT Cilinderkop V1.1+ Goud 125-180cc', 'https://www.wbtuning.nl/1607-large_default/cilinderkop-v11-ht-goud.jpg', 'HT Parts', 'HT-04221-G', 4, 166.46),
+(30, 'HT Cilinderkop V1.1+ Rood 125-180cc', 'https://www.wbtuning.nl/1609-large_default/cilinderkop-v11-ht-rood.jpg', 'HT Parts', 'HT-04221-R', 4, 166.46),
+(31, 'HT Cilinderkop V1.1+ Blauw 125-180cc', 'https://www.wbtuning.nl/1608-large_default/cilinderkop-v11-ht-blauw.jpg', 'HT Parts', 'HT-04221-B', 4, 166.46),
+(32, 'HT Cilinderkop V1.0 Aluminum', 'https://www.wbtuning.nl/736-large_default/cilinderkop-v10-ht-aluminum.jpg', 'HT Parts', 'HT-0301-Z', 4, 137.66),
+(33, 'HT Cilinderkop V1.0 Goud', 'https://www.wbtuning.nl/739-large_default/cilinderkop-v10-ht-goud.jpg', 'HT Parts', 'HT-0301-G', 4, 137.66),
+(34, 'HT Cilinderkop V1.0 Rood', 'https://www.wbtuning.nl/748-large_default/cilinderkop-v10-ht-rood.jpg', 'HT Parts', 'HT-0301-R', 4, 137.66),
+(35, 'HT Cilinderkop V1.0 Blauw', 'https://www.wbtuning.nl/756-large_default/cilinderkop-v10-ht-blauw.jpg', 'HT Parts', 'HT-0301-R', 4, 137.66),
+(36, 'Buitenkop voor Piaggio 125 - 180cc LC', 'https://www.wbtuning.nl/1167-large_default/-buitenkop-voor-piaggio-125-180cc-lc.jpg', 'Piaggio', '826009', 4, 31.50),
+(37, 'AC Hoge druk kop - 125cc', 'https://www.wbtuning.nl/1536-large_default/ht-ac-hoge-druk-kop-125cc.jpg', 'HT Parts', '04341', 4, 202.50),
+(38, 'AC Hoge druk kop - 172cc - 52 slag', 'https://www.wbtuning.nl/1536-large_default/ht-ac-hoge-druk-kop-125cc.jpg', 'HT Parts', '04341', 4, 202.50),
+(39, 'AC Hoge druk kop - 172cc - 55 slag', 'https://www.wbtuning.nl/1536-large_default/ht-ac-hoge-druk-kop-125cc.jpg', 'HT Parts', '04341', 4, 202.50),
+(40, 'DDL Cilinderkop buiten LC Runner 180cc 2T zwart', 'https://www.wbtuning.nl/1677-large_default/ddl-cilinderkop-buiten-lc-runner-180cc-2t-zwart.jpg', 'DDL Tuning', '72992', 4, 164.65),
+(41, 'HT Hoge druk binnenkop 125-180cc 52-55 slag\r\n', 'https://www.wbtuning.nl/251-large_default/hoge-druk-binnenkop-125-180cc-52-55-slag.jpg', 'HT Parts', 'HT-030452', 5, 92.25),
+(42, 'DDL Hoge druk binnenkop 125-180cc 52-55 slag', 'https://www.wbtuning.nl/251-large_default/hoge-druk-binnenkop-125-180cc-52-55-slag.jpg', 'HT Parts', 'HT-030452', 5, 92.25),
+(43, 'Toronda Hoge druk binnenkop 125-180cc 52 slag', 'https://www.wbtuning.nl/773-large_default/toronda-hoge-druk-binnenkop-125-180cc-52-slag.jpg', 'Toronda', 'TRND.030205', 5, 96.75),
+(44, 'KÜBLER Hoge druk binnenkop 125-180cc 52 slag', 'https://www.wbtuning.nl/779-large_default/kuebler-hoge-druk-binnenkop-125-180cc-52-55-slag.jpg', 'ZIP sp', '7673666', 5, 110.25),
+(45, 'PM Tuning Hoge druk binnenkop 125-180cc 52 slag', 'https://www.wbtuning.nl/787-large_default/pm-tuning-hoge-druk-binnenkop-125-180cc-52-slag.jpg', 'PM Tuning', 'SC-PMT998', 5, 170.96),
+(46, 'Cilinderkop / binnenkop Malossi Gilera & Piaggio 125cc - 180cc (172cc)', 'https://www.wbtuning.nl/1451-large_default/cilinderkop-binnenkop-malossi-gilera-piaggio-125cc-180cc-172cc.jpg', 'MALOSSI', '3819718', 5, 62.95),
+(47, 'Pakkingset Piaggio & Gilera 180cc LC', 'https://www.wbtuning.nl/791-large_default/pakkingset-piaggio-gilera-180cc-lc.jpg', 'Piaggio', 'BGM1207Z', 6, 16.15),
+(48, 'Buitenste koppakking Piaggio 125cc - 180cc', 'https://www.wbtuning.nl/856-large_default/buitenste-koppakking-piaggio-125cc-180cc.jpg', 'Piaggio', '432975', 6, 7.15),
+(49, 'Pakkingset orgineel Piaggio & Gilera 125-180cc 2-takt LC (Met O-ringen)', 'https://www.wbtuning.nl/1169-large_default/-pakkingset-orgineel-piaggio-gilera-125-180cc-2-takt-lc-met-o-ringen-.jpg', 'Piaggio', '494705', 6, 31.46),
+(50, 'Pakkingset Malossi 172cc AC Piaggio 125cc 180cc', 'https://www.wbtuning.nl/1351-large_default/pakkingset-malossi-172cc-ac-piaggio-125cc-180cc.jpg', 'MALOSSI', '118762', 6, 8.95),
+(51, 'Pakkingset Malossi 172cc LC Piaggio 125cc 180cc', 'https://www.wbtuning.nl/1351-large_default/pakkingset-malossi-172cc-ac-piaggio-125cc-180cc.jpg', 'MALOSSI', '118337', 6, 11.66),
+(52, 'Cilinderkop spacer 1mm voor Gilera & Piaggio 125cc – 180cc', 'https://www.wbtuning.nl/1459-large_default/cilinderkop-spacer-1mm-voor-gilera-piaggio-125cc-180cc.jpg', 'Stage 6', 'S6-80141ET01', 6, 15.26),
+(53, 'Pakkingset Toronda binnenkop 52 slag', 'https://www.wbtuning.nl/1479-large_default/pakkingset-toronda-binnenkop-52-slag.jpg', 'Toronda', 'TRND.031206', 6, 13.46),
+(54, 'Ophoogplaat Stage 6 5mm voor Gilera & Piaggio 125cc – 180cc', 'https://www.wbtuning.nl/1460-large_default/ophoogplaat-stage-6-5mm-voor-gilera-piaggio-125cc-180cc.jpg', 'Stage 6', 'S6-80141ET03', 6, 15.26);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `subcategorie`
+-- Tabelstructuur voor tabel `subcategorie`
 --
 
-DROP TABLE IF EXISTS `subcategorie`;
 CREATE TABLE `subcategorie` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -105,7 +156,7 @@ CREATE TABLE `subcategorie` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `subcategorie`
+-- Gegevens worden geëxporteerd voor tabel `subcategorie`
 --
 
 INSERT INTO `subcategorie` (`id`, `name`, `image`, `category`) VALUES
@@ -197,10 +248,9 @@ INSERT INTO `subcategorie` (`id`, `name`, `image`, `category`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `user`
+-- Tabelstructuur voor tabel `user`
 --
 
-DROP TABLE IF EXISTS `user`;
 CREATE TABLE `user` (
   `id` int(11) NOT NULL,
   `email` varchar(180) NOT NULL,
@@ -214,24 +264,24 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `user`
+-- Gegevens worden geëxporteerd voor tabel `user`
 --
 
 INSERT INTO `user` (`id`, `email`, `roles`, `password`, `first_name`, `last_name`, `phone_number`, `address`, `zip_code`) VALUES
 (1, 'daantjeyannick@gmail.com', '[]', '$2y$13$PWaTsO/C8MC3oMJNW55yMegd2rM0uU3juXPaoavuqkY4GXtoYJQvO', 'Yannick', 'Daantje', '0613665333', 'Hellingen21', '3086EK');
 
 --
--- Indexes for dumped tables
+-- Indexen voor geëxporteerde tabellen
 --
 
 --
--- Indexes for table `doctrine_migration_versions`
+-- Indexen voor tabel `doctrine_migration_versions`
 --
 ALTER TABLE `doctrine_migration_versions`
   ADD PRIMARY KEY (`version`);
 
 --
--- Indexes for table `messenger_messages`
+-- Indexen voor tabel `messenger_messages`
 --
 ALTER TABLE `messenger_messages`
   ADD PRIMARY KEY (`id`),
@@ -240,48 +290,48 @@ ALTER TABLE `messenger_messages`
   ADD KEY `IDX_75EA56E016BA31DB` (`delivered_at`);
 
 --
--- Indexes for table `products`
+-- Indexen voor tabel `products`
 --
 ALTER TABLE `products`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `subcategorie`
+-- Indexen voor tabel `subcategorie`
 --
 ALTER TABLE `subcategorie`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `user`
+-- Indexen voor tabel `user`
 --
 ALTER TABLE `user`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `UNIQ_8D93D649E7927C74` (`email`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT voor geëxporteerde tabellen
 --
 
 --
--- AUTO_INCREMENT for table `messenger_messages`
+-- AUTO_INCREMENT voor een tabel `messenger_messages`
 --
 ALTER TABLE `messenger_messages`
   MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `products`
+-- AUTO_INCREMENT voor een tabel `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
 
 --
--- AUTO_INCREMENT for table `subcategorie`
+-- AUTO_INCREMENT voor een tabel `subcategorie`
 --
 ALTER TABLE `subcategorie`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=114;
 
 --
--- AUTO_INCREMENT for table `user`
+-- AUTO_INCREMENT voor een tabel `user`
 --
 ALTER TABLE `user`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;

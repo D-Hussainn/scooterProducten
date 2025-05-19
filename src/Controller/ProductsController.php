@@ -11,14 +11,14 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class ProductsController extends AbstractController
 {
-    #[Route('/products/{id}', name: 'app_products')]
-    public function products(EntityManagerInterface $entityManager, $id): Response
+    #[Route('/products/{category_id}', name: 'app_products')]
+    public function products(EntityManagerInterface $entityManager, $category_id): Response
     {
-        $products = $entityManager->getRepository(Products::class)->findBy(['id' => $id]);
+        $products = $entityManager->getRepository(Products::class)->findBy(['categoryId' =>  $category_id]);
 
         return $this->render('products/products.html.twig', [
             'products' => $products,
-            'id' => $id,
+            'category_id' => $category_id,
         ]);
     }
 }

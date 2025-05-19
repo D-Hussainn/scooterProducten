@@ -72,33 +72,6 @@
         </div>
     </header>
     <main>
-        <div class="container-fluid bg-white">
-            <div class="container p-5">
-                <div class="card mb-3 border border-0">
-                    <div class="row g-0">
-                        <div class="col-md-3 ">
-                            <img src="https://www.wbtuning.nl/c/41-category_default/cilinder.jpg"
-                                 class="img-fluid rounded-start" alt="...">
-                        </div>
-                        <div class="col-md-8">
-                            <div class="card-body">
-                                <h5 class="card-title">Standaard cilinders Piaggio & Gilera</h5>
-                                <p class="card-text">Wil jij je Piaggio of Gilera scooter een boost geven? Dan is een
-                                    verse cilinder kit een uitstekende keuze. Er zijn verschillende cilinderkits
-                                    verkrijgbaar voor Piaggio en Gilera scooters. Welke cilinderkit geschikt is voor
-                                    jouw scooter, hangt af van het type scooter en het bouwjaar. Een 180cc cilinder van
-                                    WBTuning is een uitstekende manier om je Piaggio of Gilera scooter een boost te
-                                    geven. Met een nieuwe cilinderkit vergroot je het vermogen en de prestaties van je
-                                    scooter aanzienlijk.</p>
-                                <a href="#text">
-                                    <button type="button" class="head-text btn btn btn-secondary">LEES MEER</button>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="p-5 m-5">
             <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);"
                  aria-label="breadcrumb">
@@ -112,56 +85,29 @@
 
 
         </div>
-        <div class="container-fluid bg-white">
-            <div class="container p-5">
-                <div class="card mb-3 border border-0">
-                    <div class="row g-0">
-
-                        <div class="card-body" id="text">
-                            <h5 class="head-text card-title text-center text-black">Wat zijn Piaggio & Gilera 125cc
-                                180cc cilinders?</h5>
-                            <p class="card-text text-center text-black">Een Piaggio & Gilera 125cc 180cc cilinders
-                                cilinder is een
-                                buisvormige holte in een motor waarin een zuiger op en neer gaat. De cilinder wordt
-                                gevormd door de binnenkop en buitenkop. De binnenkop is het onderdeel dat direct
-                                contact maakt met de zuiger en de buitenkop is het buitenste onderdeel. Een
-                                cilinderkop is het onderdeel dat de toegang tot de cilinder afsluit en tevens zorgt
-                                voor de afvoer van de verbrandingsgassen.</p>
-                            <br>
-                            <h5 class="head-text card-title text-center text-black">Piaggio & Gilera 125cc 180cc
-                                cilinders van ZIP scooterproducten</h5>
-                            <p class="card-text text-center text-black">Bij ZIP scooterproducten bieden wij Piaggio &
-                                Gilera 125cc
-                                180cc cilinders & toebehoren aan van verschillende merken, zodat je kunt kiezen voor de
-                                cilinder of die het beste bij jouw wensen past. Op basis van wat jij belangrijk vindt
-                                kan je kiezen voor een cilinders van bijvoorbeeld Malossi & Gilardoni (getuned en
-                                ongetuned). Maar ook veel losse tuning en prestaties verhogende producten van o.a. DDL
-                                Tuning, HT Parts, AVDM Tuning, Toronda en Piaggio.
-
-                                Ieder merk heeft zijn eigen kenmerken. De cilinders van DDL Tuning kunnen professioneel
-                                getuned geleverd worden, wat zorgt voor meer vermogen. HT Parts heeft cilinders met een
-                                speciaal bigbore ontwerp voor meer PK winst en ook losse hoge druk binnenkoppen voor een
-                                betere compressie. Ben je op zoek naar een sportieve uitstraling en is maximaal vermogen
-                                voor jouw niet belangrijk? De standaard ongetunde cilinders van Malossi zijn een
-                                uitstekende keuze voor de echte motorliefhebbers.</p>
-                            <br>
-                            <h5 class="head-text card-title text-center text-black">Vind de Piaggio & Gilera 125cc -
-                                180cc cilinders die je zoekt bij ZIP scooterproducten</h5>
-                            <p class="card-text text-center text-black">Bij ZIP scooterproducten hebben we Piaggio &
-                                Gilera
-                                cilinders die passen bij ieders voorkeur. Of je nu gaat voor een sportieve uitstraling,
-                                lange levensduur, goede prijs kwaliteit verhouding of originele onderdelen, bij ons vind
-                                je altijd de cilinder die aan jouw wensen voldoet.
-
-                                Heb je een vraag over Piaggio & Gilera cilinders waarvan je het antwoord niet kunt
-                                vinden of heb je hulp nodig bij je keuze? Neem dan contact met ons op en wij helpen je
-                                graag verder. Bestel vandaag nog jouw Piaggio & Gilera cilinder en ervaar het
-                                verschil.</p>
-
+        <div class="container py-5">
+            <div class="row g-4">
+                {% for product in products %}
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="card shadow-sm h-100">
+                            <img src="{{ product.image }}" class="card-img-top" alt="Product Image">
+                            <div class="card-body text-center">
+                                <h6 class="text-muted mb-1">
+                                    MERK: <span class="text-black fw-bold">{{ product.brand }}</span>
+                                </h6>
+                                <h5 class="head-text text-black mb-2">{{ product.name }}</h5>
+                                <h4 class="text-danger fw-bold mb-3">€ {{ product.price }}</h4>
+                                <div class="text-center">
+                                    <button class="btn btn-dark mb-2">
+                                        🛒 In winkelwagen
+                                    </button>
+                                    <br>
+                                    <span class="badge bg-success">Op voorraad</span>
+                                </div>
+                            </div>
                         </div>
-
                     </div>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </main>
