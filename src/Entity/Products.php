@@ -26,8 +26,10 @@ class Products
     #[ORM\Column(length: 255)]
     private ?string $number = null;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 7, scale: 2)]
-    private ?string $price = null;
+
+    #[ORM\Column]
+    private ?int $categoryId = null;
+
 
     public function getId(): ?int
     {
@@ -82,15 +84,18 @@ class Products
         return $this;
     }
 
-    public function getPrice(): ?string
+
+
+    public function getCategoryId(): ?int
     {
-        return $this->price;
+        return $this->categoryId;
     }
 
-    public function setPrice(string $price): static
+    public function setCategoryId(int $categoryId): static
     {
-        $this->price = $price;
+        $this->categoryId = $categoryId;
 
         return $this;
     }
+
 }
