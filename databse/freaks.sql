@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Gegenereerd op: 19 mei 2025 om 11:32
--- Serverversie: 10.4.32-MariaDB
--- PHP-versie: 8.2.12
+-- Generation Time: May 19, 2025 at 04:23 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -26,9 +26,10 @@ USE `freaks`;
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `doctrine_migration_versions`
+-- Table structure for table `doctrine_migration_versions`
 --
 
+DROP TABLE IF EXISTS `doctrine_migration_versions`;
 CREATE TABLE `doctrine_migration_versions` (
   `version` varchar(191) NOT NULL,
   `executed_at` datetime DEFAULT NULL,
@@ -36,7 +37,7 @@ CREATE TABLE `doctrine_migration_versions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
--- Gegevens worden geëxporteerd voor tabel `doctrine_migration_versions`
+-- Dumping data for table `doctrine_migration_versions`
 --
 
 INSERT INTO `doctrine_migration_versions` (`version`, `executed_at`, `execution_time`) VALUES
@@ -45,14 +46,17 @@ INSERT INTO `doctrine_migration_versions` (`version`, `executed_at`, `execution_
 ('DoctrineMigrations\\Version20250501102058', '2025-05-01 12:21:03', 64),
 ('DoctrineMigrations\\Version20250501102253', '2025-05-01 12:22:56', 10),
 ('DoctrineMigrations\\Version20250501102505', '2025-05-01 12:25:08', 13),
-('DoctrineMigrations\\Version20250501102610', '2025-05-01 12:26:38', 12);
+('DoctrineMigrations\\Version20250501102610', '2025-05-01 12:26:38', 12),
+('DoctrineMigrations\\Version20250519123844', '2025-05-19 14:39:03', 27),
+('DoctrineMigrations\\Version20250519133026', '2025-05-19 15:30:32', 13);
 
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `messenger_messages`
+-- Table structure for table `messenger_messages`
 --
 
+DROP TABLE IF EXISTS `messenger_messages`;
 CREATE TABLE `messenger_messages` (
   `id` bigint(20) NOT NULL,
   `body` longtext NOT NULL,
@@ -66,31 +70,33 @@ CREATE TABLE `messenger_messages` (
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `products`
+-- Table structure for table `products`
 --
 
+DROP TABLE IF EXISTS `products`;
 CREATE TABLE `products` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
   `image` varchar(255) NOT NULL,
   `brand` varchar(255) NOT NULL,
   `number` varchar(255) NOT NULL,
-  `price` decimal(7,2) NOT NULL
+  `category_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Gegevens worden geëxporteerd voor tabel `products`
+-- Dumping data for table `products`
 --
 
-INSERT INTO `products` (`id`, `name`, `image`, `brand`, `number`, `price`) VALUES
-(1, 'Cilinder PM Tuning – Pro Street 1 - 172cc – Piaggio / Gilera 125cc 180cc 2T', 'https://www.wbtuning.nl/1753-large_default/cilinder-pm-tuning-pro-street-1-172cc-piaggio-gilera-125cc-180cc-2t.jpg', ' PM Tuning', 'PMCK0009', 782.00);
+INSERT INTO `products` (`id`, `name`, `image`, `brand`, `number`, `category_id`) VALUES
+(1, 'Cilinder PM Tuning – Pro Street 1 - 172cc – Piaggio / Gilera 125cc 180cc 2T', 'https://www.wbtuning.nl/1753-large_default/cilinder-pm-tuning-pro-street-1-172cc-piaggio-gilera-125cc-180cc-2t.jpg', ' PM Tuning', 'PMCK0009', 0);
 
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `subcategorie`
+-- Table structure for table `subcategorie`
 --
 
+DROP TABLE IF EXISTS `subcategorie`;
 CREATE TABLE `subcategorie` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -99,7 +105,7 @@ CREATE TABLE `subcategorie` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Gegevens worden geëxporteerd voor tabel `subcategorie`
+-- Dumping data for table `subcategorie`
 --
 
 INSERT INTO `subcategorie` (`id`, `name`, `image`, `category`) VALUES
@@ -188,18 +194,44 @@ INSERT INTO `subcategorie` (`id`, `name`, `image`, `category`) VALUES
 (83, 'Carbon onderdelen', 'https://www.wbtuning.nl/1867-home_default/forged-carbon-schokbrekerkap-piaggio-zip-sp.jpg', 'beplating'),
 (84, 'Kappensets', 'https://www.wbtuning.nl/2007-home_default/kappenset-piaggio-zip-2000-sp-look-5delig-polini.jpg', 'beplating');
 
+-- --------------------------------------------------------
+
 --
--- Indexen voor geëxporteerde tabellen
+-- Table structure for table `user`
+--
+
+DROP TABLE IF EXISTS `user`;
+CREATE TABLE `user` (
+  `id` int(11) NOT NULL,
+  `email` varchar(180) NOT NULL,
+  `roles` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT '(DC2Type:json)' CHECK (json_valid(`roles`)),
+  `password` varchar(255) NOT NULL,
+  `first_name` varchar(255) NOT NULL,
+  `last_name` varchar(255) NOT NULL,
+  `phone_number` varchar(255) NOT NULL,
+  `address` varchar(255) NOT NULL,
+  `zip_code` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `user`
+--
+
+INSERT INTO `user` (`id`, `email`, `roles`, `password`, `first_name`, `last_name`, `phone_number`, `address`, `zip_code`) VALUES
+(1, 'daantjeyannick@gmail.com', '[]', '$2y$13$PWaTsO/C8MC3oMJNW55yMegd2rM0uU3juXPaoavuqkY4GXtoYJQvO', 'Yannick', 'Daantje', '0613665333', 'Hellingen21', '3086EK');
+
+--
+-- Indexes for dumped tables
 --
 
 --
--- Indexen voor tabel `doctrine_migration_versions`
+-- Indexes for table `doctrine_migration_versions`
 --
 ALTER TABLE `doctrine_migration_versions`
   ADD PRIMARY KEY (`version`);
 
 --
--- Indexen voor tabel `messenger_messages`
+-- Indexes for table `messenger_messages`
 --
 ALTER TABLE `messenger_messages`
   ADD PRIMARY KEY (`id`),
@@ -208,38 +240,51 @@ ALTER TABLE `messenger_messages`
   ADD KEY `IDX_75EA56E016BA31DB` (`delivered_at`);
 
 --
--- Indexen voor tabel `products`
+-- Indexes for table `products`
 --
 ALTER TABLE `products`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexen voor tabel `subcategorie`
+-- Indexes for table `subcategorie`
 --
 ALTER TABLE `subcategorie`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT voor geëxporteerde tabellen
+-- Indexes for table `user`
+--
+ALTER TABLE `user`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `UNIQ_8D93D649E7927C74` (`email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT voor een tabel `messenger_messages`
+-- AUTO_INCREMENT for table `messenger_messages`
 --
 ALTER TABLE `messenger_messages`
   MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT voor een tabel `products`
+-- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT voor een tabel `subcategorie`
+-- AUTO_INCREMENT for table `subcategorie`
 --
 ALTER TABLE `subcategorie`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=114;
+
+--
+-- AUTO_INCREMENT for table `user`
+--
+ALTER TABLE `user`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

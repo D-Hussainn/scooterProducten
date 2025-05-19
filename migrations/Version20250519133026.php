@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250519092503 extends AbstractMigration
+final class Version20250519133026 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -20,12 +20,12 @@ final class Version20250519092503 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE products ADD product_id INT NOT NULL, ADD category_id INT NOT NULL, DROP price');
+        $this->addSql('ALTER TABLE user ADD first_name VARCHAR(255) NOT NULL, ADD last_name VARCHAR(255) NOT NULL, ADD phone_number VARCHAR(255) NOT NULL, ADD address VARCHAR(255) NOT NULL, ADD zip_code VARCHAR(255) NOT NULL');
     }
 
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE products ADD price NUMERIC(7, 2) NOT NULL, DROP product_id, DROP category_id');
+        $this->addSql('ALTER TABLE user DROP first_name, DROP last_name, DROP phone_number, DROP address, DROP zip_code');
     }
 }
