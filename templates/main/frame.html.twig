@@ -110,7 +110,7 @@
             <div class="d-flex flex-wrap gap-4 p-5 overflow-hidden">
 
                 {% for frame in frames %}
-                    <a href="{{ path('app_products', {'id': frame.id}) }}" class="text-decoration-none d-block">
+                    <a href="{{ path('app_products', {'category_id': frame.id}) }}" class="text-decoration-none d-block">
                         <div class="card hover-card p-3 " style="width: 18rem;">
 
                             <img src="{{ frame.image }}" alt="Image">
