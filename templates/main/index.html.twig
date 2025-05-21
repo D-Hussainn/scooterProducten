@@ -35,15 +35,7 @@
                              id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
                             <div class="offcanvas-header" style="background-color: #f0eeee;">
                                 <h4 class="mb-0 head-text text-black">
-                                    {% if app.user %}
-                                        {% if app.user.pfp is not empty %}
-                                            <img class="rounded-circle mx-auto" style="width: 80px;"
-                                                 src="{{ asset(app.user.pfp) }}" alt="">
-                                        {% else %}
-                                            <img class="rounded-circle mx-auto" style="width: 80px;"
-                                                 src="{{ asset('img/account.png') }}" alt="Default Profile">
-                                        {% endif %}
-                                        &nbsp;
+                                    {% if app.user %}                                        &nbsp;
                                         {{ app.user.firstName }} {{ app.user.lastName }}
                                     {% else %}
                                         Guest Account
@@ -74,7 +66,7 @@
                                             </div>
                                         {% else %}
                                             <img src="{{ asset('img/account.png') }}" style="width: 200px;" alt="">
-                                            <a href="{{ path('app_main') }}">
+                                            <a href="{{ path('app_login') }}">
                                                 <button class="btn btn-warning checkout-btn w-100 mb-3">Login</button>
                                             </a>
                                             <a href="{{ path('app_register') }}">
