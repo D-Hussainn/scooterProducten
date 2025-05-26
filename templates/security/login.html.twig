@@ -3,6 +3,7 @@
 {% block title %}Log in!{% endblock %}
 
 {% block body %}
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
     <body>
     <header class="sticky-top">
         <div class="header">
@@ -10,25 +11,87 @@
                 <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
                     <div>
                         <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
-                            <img class="img-logo" src="{{ asset('img/logo.png') }}" alt="">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
                         </a>
                     </div>
 
                     <ul class="nav col-12 col-md-auto justify-content-center">
                         <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
                         <li><a href="{{ path('app_contact') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                        <li><a href="{{ path('app_faq') }}" class="nav-link px-2 text-light">FAQ</a></li>
                     </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+
+                        <!-- Account Offcanvas -->
+                        <div class="offcanvas offcanvas-start text-bg-white d-flex flex-column rounded-4"
+                             data-bs-scroll="true" tabindex="-1"
+                             id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                <h4 class="mb-0 head-text text-black">
+                                    {% if app.user %}                                        &nbsp;
+                                        {{ app.user.firstName }} {{ app.user.lastName }}
+                                    {% else %}
+                                        Guest Account
+                                    {% endif %}
+                                </h4>
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                <div class="head-text text-black">
+                                    <div id="cart-items" class="text-center">
+                                        {% if app.user %}
+                                            <!-- Show user name when logged in -->
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
+                                                    Orders</a>
+                                            </div>
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
+                                                    Account</a>
+                                            </div>
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Logout</a>
+                                            </div>
+                                        {% else %}
+                                            <img src="{{ asset('img/account.png') }}" style="width: 200px;" alt="">
+                                            <a href="{{ path('app_login') }}">
+                                                <button class="btn btn-warning checkout-btn w-100 mb-3">Login</button>
+                                            </a>
+                                            <a href="{{ path('app_register') }}">
+                                                <button class="btn btn-warning checkout-btn w-100 mb-3">Sign up</button>
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
     <main>
-        <div class="row vh-100 g-0">
-            <div class="container">
-                <div class="row align-items-center justify-content-center h-100 g-0 px-1 px-sm-0">
-                    <div class="col col-sm-6 col-lg-7 col-xl-3">
+        <div class="row vh-100 g-0 video">
+            <div class="col-lg-6 position-relative d-none d-lg-block">
+                <video src="{{ asset('media/video/login.mp4') }}" autoplay loop muted></video>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row align-items-center justify-content-center h-100 g-0 px-4 px-sm-0">
+                    <div class="col col-sm-6 col-lg-7 col-xl-6">
                         <div class="d-flex justify-content-center">
-                            <img class="img-logo" src="{{ asset('img/logo.png') }}" alt="">
+                            <img src="{{ asset('media/image/logo-white.png') }}" alt="" width="180" style="overflow: hidden">
                         </div>
 
                         <div class="text-center mb-5">
@@ -39,11 +102,11 @@
                         <!-- form -->
                         <form class="needs-validation" method="post">
                             <div class="input-group mb-3">
-                                <span class="input-group-text"><i class='bx bx-user'></i></span>
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
                                 <input type="email" value="{{ last_username  }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
                             </div>
                             <div class="input-group mb-3">
-                                <span class="input-group-text"><i class='bx bxs-lock-open-alt'></i></span>
+                                <span class="input-group-text"><i class="bi bi-pencil"></i></span>
                                 <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
                             </div>
 
@@ -62,5 +125,6 @@
             </div>
         </div>
     </main>
+
     </body>
 {% endblock %}
