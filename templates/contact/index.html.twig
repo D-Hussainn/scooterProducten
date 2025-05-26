@@ -17,6 +17,7 @@
                     <ul class="nav col-12 col-md-auto justify-content-center">
                         <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
                         <li><a href="{{ path('app_contact') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                        <li><a href="{{ path('app_faq') }}" class="nav-link px-2 text-light">FAQ</a></li>
                     </ul>
 
                     <div class="d-flex justify-content-center">
@@ -63,10 +64,10 @@
                                             </div>
                                         {% else %}
                                             <img src="{{ asset('img/account.png') }}" style="width: 200px;" alt="">
-                                            <a href="{{ path('app_main') }}">
+                                            <a href="{{ path('app_login') }}">
                                                 <button class="btn btn-warning checkout-btn w-100 mb-3">Login</button>
                                             </a>
-                                            <a href="{{ path('app_main') }}">
+                                            <a href="{{ path('app_register') }}">
                                                 <button class="btn btn-warning checkout-btn w-100 mb-3">Sign up</button>
                                             </a>
                                         {% endif %}
