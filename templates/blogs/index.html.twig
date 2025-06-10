@@ -1,0 +1,138 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello BlogsController!{% endblock %}
+
+{% block body %}
+
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+
+    <header class="sticky-top">
+        <div class="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
+                    <div>
+                        <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
+                        </a>
+                    </div>
+
+                    <ul class="nav col-12 col-md-auto justify-content-center">
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
+                        <li><a href="{{ path('app_contact') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                        <li><a href="{{ path('app_faq') }}" class="nav-link px-2 text-light">FAQ</a></li>
+                        <li><a href="{{ path('app_blogs') }}" class="nav-link px-2 text-light">BLOGS</a></li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+
+                        <!-- Account Offcanvas -->
+                        <div class="offcanvas offcanvas-start text-bg-white d-flex flex-column rounded-4"
+                             data-bs-scroll="true" tabindex="-1"
+                             id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                <h4 class="mb-0 head-text text-black">
+                                    {% if app.user %}                                        &nbsp;
+                                        {{ app.user.firstName }} {{ app.user.lastName }}
+                                    {% else %}
+                                        Guest Account
+                                    {% endif %}
+                                </h4>
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                <div class="head-text text-black">
+                                    <div id="cart-items" class="text-center">
+                                        {% if app.user %}
+                                            <!-- Show user name when logged in -->
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
+                                                    Orders</a>
+                                            </div>
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
+                                                    Account</a>
+                                            </div>
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Logout</a>
+                                            </div>
+                                        {% else %}
+                                            <img src="{{ asset('img/account.png') }}" style="width: 200px;" alt="">
+                                            <a href="{{ path('app_login') }}">
+                                                <button class="btn btn-warning checkout-btn w-100 mb-3">Login</button>
+                                            </a>
+                                            <a href="{{ path('app_register') }}">
+                                                <button class="btn btn-warning checkout-btn w-100 mb-3">Sign up</button>
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="p-5 mx-5 bg-white">
+            <h1 class="head-text text-black">Scooter onderdelen informatie</h1>
+            <br>
+            <div class="container py-5">
+                <div class="row g-4">
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <a class="link-offset-2 link-underline link-underline-opacity-0" href="">
+                            <div class="card shadow-sm h-100">
+                                <img src="//freshparts.nl/cdn/shop/articles/Welke_nummers_hoeveel_CC.png?v=1743505993&width=320 320w, //freshparts.nl/cdn/shop/articles/Welke_nummers_hoeveel_CC.png?v=1743505993&width=460 460w, //freshparts.nl/cdn/shop/articles/Welke_nummers_hoeveel_CC.png?v=1743505993&width=600 600w, //freshparts.nl/cdn/shop/articles/Welke_nummers_hoeveel_CC.png?v=1743505993&width=700 700w, //freshparts.nl/cdn/shop/articles/Welke_nummers_hoeveel_CC.png?v=1743505993&width=800 800w, //freshparts.nl/cdn/shop/articles/Welke_nummers_hoeveel_CC.png?v=1743505993&width=900 900w" class="card-img-top" alt="Product Image">
+                                <div class="card-body text-center">
+                                    <h6 class="mb-1 head-text text-black">
+                                       welke bloknummers horen bij welke aantal CC's?
+                                    </h6>
+                                    <h5 class="head-text text-black mb-2"></h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <a class="link-offset-2 link-underline link-underline-opacity-0" href="">
+                            <div class="card shadow-sm h-100">
+                                <img src="//freshparts.nl/cdn/shop/articles/Versaschillende_modellen_piaggio_zip.png?v=1742907248&width=320 320w, //freshparts.nl/cdn/shop/articles/Versaschillende_modellen_piaggio_zip.png?v=1742907248&width=460 460w, //freshparts.nl/cdn/shop/articles/Versaschillende_modellen_piaggio_zip.png?v=1742907248&width=600 600w, //freshparts.nl/cdn/shop/articles/Versaschillende_modellen_piaggio_zip.png?v=1742907248&width=700 700w, //freshparts.nl/cdn/shop/articles/Versaschillende_modellen_piaggio_zip.png?v=1742907248&width=800 800w, //freshparts.nl/cdn/shop/articles/Versaschillende_modellen_piaggio_zip.png?v=1742907248&width=900 900w" class="card-img-top" alt="Product Image">
+                                <div class="card-body text-center">
+                                    <h6 class="mb-1 head-text text-black">
+                                        De verschillen in de oude modellen van de Piaggio Zip!
+                                    </h6>
+                                    <h5 class="head-text text-black mb-2"></h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <a class="link-offset-2 link-underline link-underline-opacity-0" href="">
+                            <div class="card shadow-sm h-100">
+                                <img src="//freshparts.nl/cdn/shop/articles/Olie_mengen_e29f7e45-9f06-4c51-acce-153cdcc19a1a.png?v=1742307659&width=320 320w, //freshparts.nl/cdn/shop/articles/Olie_mengen_e29f7e45-9f06-4c51-acce-153cdcc19a1a.png?v=1742307659&width=460 460w, //freshparts.nl/cdn/shop/articles/Olie_mengen_e29f7e45-9f06-4c51-acce-153cdcc19a1a.png?v=1742307659&width=600 600w, //freshparts.nl/cdn/shop/articles/Olie_mengen_e29f7e45-9f06-4c51-acce-153cdcc19a1a.png?v=1742307659&width=700 700w, //freshparts.nl/cdn/shop/articles/Olie_mengen_e29f7e45-9f06-4c51-acce-153cdcc19a1a.png?v=1742307659&width=800 800w, //freshparts.nl/cdn/shop/articles/Olie_mengen_e29f7e45-9f06-4c51-acce-153cdcc19a1a.png?v=1742307659&width=900 900w" class="card-img-top" alt="Product Image">
+                                <div class="card-body text-center">
+                                    <h6 class="mb-1 head-text text-black">
+                                        Hoe moet je zelf een 2-takt scooter mengen?
+                                    </h6>
+                                    <h5 class="head-text text-black mb-2"></h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
