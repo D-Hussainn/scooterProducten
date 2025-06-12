@@ -38,17 +38,17 @@ class CheckoutType extends AbstractType
             ->add('zipp_code', TextType::class, [
                 'label' => 'zipp_code',
                 'attr' => ['class' => 'form-control', 'placeholder' => 'Enter zip code']
-            ])
-            // Only one Choice field for Delivery/Pickup Method
-            ->add('deliveryMethod', ChoiceType::class, [
-                'choices' => [
-                    'Pickup' => 'pickup',
-                    'Delivery' => 'delivery',
-                ],
-                'label' => 'Choose delivery method',
-                'expanded' => true, // This makes it render as radio buttons
-                'multiple' => false,
             ]);
+            // Only one Choice field for Delivery/Pickup Method
+//            ->add('deliveryMethod', ChoiceType::class, [
+//                'choices' => [
+//                    'Pickup' => 'pickup',
+//                    'Delivery' => 'delivery',
+//                ],
+//                'label' => 'Choose delivery method',
+//                'expanded' => true, // This makes it render as radio buttons
+//                'multiple' => false,
+//            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

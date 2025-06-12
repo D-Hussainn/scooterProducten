@@ -78,6 +78,82 @@
                                 </div>
                             </div>
                         </div>
+                        <button class="btn bg-transparent border border-0" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar"
+                                aria-label="Toggle navigation">
+                            <h2><i class="bi bi-cart text-light"></i></h2>
+                        </button>
+
+                        <!-- Shopping Cart Offcanvas -->
+                        <div class="offcanvas offcanvas-end text-bg-white d-flex flex-column rounded-4" tabindex="-1"
+                             id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                {% if app.user %}
+                                    <h4 class="mb-0 head-text text-black">Your Cart</h4>
+                                {% else %}
+                                    Your Cart Guest
+                                {% endif %}
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            {% if shopping_cart is empty %}
+                                <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                    <div id="cart-items" class="text-center">
+                                        <div>
+                                            <img src="{{ asset('img/spoon-and-fork.png') }}" style="width: 100px;"
+                                                 alt="">
+                                            <br><br>
+                                            <h5 class="head-text text-black">Your cart is empty</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% else %}
+                                {% for item in shopping_cart %}
+                                    <div class="product-card p-3 shadow-sm border rounded d-flex align-items-center"
+                                         id="cart-item-{{ item.id }}">
+                                        <div class="row w-100 align-items-center">
+                                            <!-- Product Image -->
+                                            <div class="col-3 text-center">
+                                                <img src="{{ asset(item.image) }}" alt="Product"
+                                                     class="img-fluid rounded">
+                                            </div>
+                                            <!-- Product Details -->
+                                            <div class="col-6">
+                                                <p class="head-text text-black text-sm mb-1">{{ item.name }}</p>
+                                                <span class="badge text-sm"
+                                                      style="background-color: #330c08; color: white; font-weight: 1000;">{{ item.price }}</span>
+                                                <span class="badge text-sm"
+                                                      style="background-color: #330c08; color: white; font-weight: 1000;">{{ item.quantity }}</span>
+                                            </div>
+                                            <!-- Remove Button -->
+                                            <div class="col-3 text-end">
+                                                <form method="post"
+                                                      action="{{ path('app_remove_shopping_cart', {'id': item.id}) }}">
+                                                    <button type="submit" class="btn btn-sm btn-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+
+
+                            <!-- Summary Section -->
+                            <div class="mt-auto p-4 shadow-sm border rounded">
+                                {% set total = 0 %}
+                                {% for item in shopping_cart %}
+                                    {% set itemTotal = item.price * item.quantity %}
+                                    {% set total = total + itemTotal %}
+                                {% endfor %}
+                                <h3 class="head-text text-black">Total: €{{ total|number_format(2, ',', '.') }}</h3>
+                                <a href="{{ path('app_checkout') }}">
+                                    <button class="btn btn-warning checkout-btn w-100 mb-3">Proceed to Checkout</button>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -94,76 +170,98 @@
 
                     <!-- Herhaal deze logos voor een naadloze loop -->
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224743.398_906e8c45-36e0-41ab-92a2-a039ce1d7ce7.png?v=1710282750&amp;width=192" alt="Logo 1">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224743.398_906e8c45-36e0-41ab-92a2-a039ce1d7ce7.png?v=1710282750&amp;width=192"
+                             alt="Logo 1">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230114.535.png?v=1710280875&amp;width=192" alt="Logo 2">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230114.535.png?v=1710280875&amp;width=192"
+                             alt="Logo 2">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224836.608.png?v=1710280120&amp;width=192" alt="Logo 3">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224836.608.png?v=1710280120&amp;width=192"
+                             alt="Logo 3">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224951.496.png?v=1710280198&amp;width=192" alt="Logo 4">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224951.496.png?v=1710280198&amp;width=192"
+                             alt="Logo 4">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225119.611.png?v=1710280282&amp;width=192" alt="Logo 5">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225119.611.png?v=1710280282&amp;width=192"
+                             alt="Logo 5">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230022.514.png?v=1710280828&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230022.514.png?v=1710280828&amp;width=192"
+                             alt="Logo 6">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225638.547.png?v=1710280605&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225638.547.png?v=1710280605&amp;width=192"
+                             alt="Logo 6">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230151.592.png?v=1710280913&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230151.592.png?v=1710280913&amp;width=192"
+                             alt="Logo 6">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225243.546.png?v=1710280364&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225243.546.png?v=1710280364&amp;width=192"
+                             alt="Logo 6">
                     </div>
 
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_50_0ea42868-d035-49d1-b41e-dbbe5f525bda.png?v=1725617361&amp;width=224" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_50_0ea42868-d035-49d1-b41e-dbbe5f525bda.png?v=1725617361&amp;width=224"
+                             alt="Logo 6">
                     </div>
 
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225528.505.png?v=1710280532&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225528.505.png?v=1710280532&amp;width=192"
+                             alt="Logo 6">
                     </div>
 
                     <!-- HERHALING VOOR NAADLOZE LOOP -->
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224743.398_906e8c45-36e0-41ab-92a2-a039ce1d7ce7.png?v=1710282750&amp;width=192" alt="Logo 1">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224743.398_906e8c45-36e0-41ab-92a2-a039ce1d7ce7.png?v=1710282750&amp;width=192"
+                             alt="Logo 1">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230114.535.png?v=1710280875&amp;width=192" alt="Logo 2">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230114.535.png?v=1710280875&amp;width=192"
+                             alt="Logo 2">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224836.608.png?v=1710280120&amp;width=192" alt="Logo 3">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224836.608.png?v=1710280120&amp;width=192"
+                             alt="Logo 3">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224951.496.png?v=1710280198&amp;width=192" alt="Logo 4">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T224951.496.png?v=1710280198&amp;width=192"
+                             alt="Logo 4">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225119.611.png?v=1710280282&amp;width=192" alt="Logo 5">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225119.611.png?v=1710280282&amp;width=192"
+                             alt="Logo 5">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230022.514.png?v=1710280828&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230022.514.png?v=1710280828&amp;width=192"
+                             alt="Logo 6">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225638.547.png?v=1710280605&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225638.547.png?v=1710280605&amp;width=192"
+                             alt="Logo 6">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230151.592.png?v=1710280913&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T230151.592.png?v=1710280913&amp;width=192"
+                             alt="Logo 6">
                     </div>
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225243.546.png?v=1710280364&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225243.546.png?v=1710280364&amp;width=192"
+                             alt="Logo 6">
                     </div>
 
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_50_0ea42868-d035-49d1-b41e-dbbe5f525bda.png?v=1725617361&amp;width=224" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_50_0ea42868-d035-49d1-b41e-dbbe5f525bda.png?v=1725617361&amp;width=224"
+                             alt="Logo 6">
                     </div>
 
                     <div class="logo-slide">
-                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225528.505.png?v=1710280532&amp;width=192" alt="Logo 6">
+                        <img src="https://freshparts.nl/cdn/shop/files/Ontwerp_zonder_titel_-_2024-03-12T225528.505.png?v=1710280532&amp;width=192"
+                             alt="Logo 6">
                     </div>
 
                 </div>
@@ -311,39 +409,47 @@
 
                         <!-- Slide 1 -->
                         <div class="carousel-item active">
-                            <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(1).webp" class="rounded-circle mb-4" alt="Klant 1" width="100" height="100">
+                            <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(1).webp"
+                                 class="rounded-circle mb-4" alt="Klant 1" width="100" height="100">
                             <h5 class="head-text text-black">Jasper – Rotterdam</h5>
                             <p class="head-text text-black text-muted mx-auto" style="max-width: 700px;">
-                                “Snelle levering en topkwaliteit onderdelen! Mijn ZIP rijdt weer als nieuw. Zeer tevreden met de service.”
+                                “Snelle levering en topkwaliteit onderdelen! Mijn ZIP rijdt weer als nieuw. Zeer
+                                tevreden met de service.”
                             </p>
                         </div>
 
                         <!-- Slide 2 -->
                         <div class="carousel-item">
-                            <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(2).webp" class="rounded-circle mb-4" alt="Klant 2" width="100" height="100">
+                            <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(2).webp"
+                                 class="rounded-circle mb-4" alt="Klant 2" width="100" height="100">
                             <h5 class="head-text text-black">Ayla – Den Haag</h5>
                             <p class="head-text text-black text-muted mx-auto" style="max-width: 700px;">
-                                “Fijne winkel met duidelijke communicatie. Goede prijzen en veel keus. Mijn bestelling lag de volgende dag al klaar!”
+                                “Fijne winkel met duidelijke communicatie. Goede prijzen en veel keus. Mijn bestelling
+                                lag de volgende dag al klaar!”
                             </p>
                         </div>
 
                         <!-- Slide 3 -->
                         <div class="carousel-item">
-                            <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(9).webp" class="rounded-circle mb-4" alt="Klant 3" width="100" height="100">
+                            <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/img%20(9).webp"
+                                 class="rounded-circle mb-4" alt="Klant 3" width="100" height="100">
                             <h5 class="head-text text-black">Rico – Delft</h5>
                             <p class="head-text text-black text-muted mx-auto " style="max-width: 700px;">
-                                “Eerlijk advies en alles voor mijn ZIP op voorraad. Kom hier zeker terug voor de volgende upgrade.”
+                                “Eerlijk advies en alles voor mijn ZIP op voorraad. Kom hier zeker terug voor de
+                                volgende upgrade.”
                             </p>
                         </div>
 
                     </div>
 
                     <!-- Controls -->
-                    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel"
+                            data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                         <span class="visually-hidden">Vorige</span>
                     </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel"
+                            data-bs-slide="next">
                         <span class="carousel-control-next-icon" aria-hidden="true"></span>
                         <span class="visually-hidden">Volgende</span>
                     </button>
@@ -361,20 +467,34 @@
                 <h5 class="head-text">Categorieën</h5>
                 <hr>
                 <ul class="nav flex-column ">
-                    <li class="nav-item mb-2 "><a href="{{ path('app_cilinder') }}" class="nav-link p-0 text-white ">Cilinder</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_krukas') }}" class="nav-link p-0 text-white">Krukas</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_carbratuer') }}" class="nav-link p-0 text-white">Carburateur en Inlaat</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_carter') }}" class="nav-link p-0 text-white">Carter</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_uitlaat') }}" class="nav-link p-0 text-white">Uitlaat</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_overbrenging') }}" class="nav-link p-0 text-white">Overbrenging</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_ontsteking') }}" class="nav-link p-0 text-white">Ontsteking</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_vertanding') }}" class="nav-link p-0 text-white">Vertanding</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_frame') }}" class="nav-link p-0 text-white">Framedelen</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_rem') }}" class="nav-link p-0 text-white">Remdelen</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_revisieset') }}" class="nav-link p-0 text-white">Revisiesets</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_onderhoud') }}" class="nav-link p-0 text-white">Onderhoud & olie</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_koppeling') }}" class="nav-link p-0 text-white">Koppeling</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_beplating') }}" class="nav-link p-0 text-white">Beplating</a></li>
+                    <li class="nav-item mb-2 "><a href="{{ path('app_cilinder') }}" class="nav-link p-0 text-white ">Cilinder</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_krukas') }}"
+                                                 class="nav-link p-0 text-white">Krukas</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_carbratuer') }}" class="nav-link p-0 text-white">Carburateur
+                            en Inlaat</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_carter') }}"
+                                                 class="nav-link p-0 text-white">Carter</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_uitlaat') }}" class="nav-link p-0 text-white">Uitlaat</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_overbrenging') }}" class="nav-link p-0 text-white">Overbrenging</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_ontsteking') }}" class="nav-link p-0 text-white">Ontsteking</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_vertanding') }}" class="nav-link p-0 text-white">Vertanding</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_frame') }}" class="nav-link p-0 text-white">Framedelen</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_rem') }}"
+                                                 class="nav-link p-0 text-white">Remdelen</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_revisieset') }}" class="nav-link p-0 text-white">Revisiesets</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_onderhoud') }}" class="nav-link p-0 text-white">Onderhoud
+                            & olie</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_koppeling') }}" class="nav-link p-0 text-white">Koppeling</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_beplating') }}" class="nav-link p-0 text-white">Beplating</a>
+                    </li>
                 </ul>
             </div>
 
@@ -382,13 +502,19 @@
                 <h5 class="head-text">Informatie</h5>
                 <hr>
                 <ul class="nav flex-column">
-                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Algemene voorwaarden</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Retourneren</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Privacybeleid</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Verzendmethode & Levertijd</a>
+                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Algemene
+                            voorwaarden</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Retourneren</a>
                     </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Klachten</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Contacteer ons</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Privacybeleid</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Verzendmethode
+                            & Levertijd</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Klachten</a>
+                    </li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Contacteer
+                            ons</a></li>
                 </ul>
             </div>
 
@@ -396,14 +522,20 @@
                 <h5 class="head-text">Bedrijfsinformatie</h5>
                 <hr>
                 <ul class="nav flex-column">
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Brasserskade 1</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">2612 CA Delft</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Brasserskade
+                            1</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">2612
+                            CA Delft</a></li>
                     <br>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">KVK: 62307363</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">BTW: NL854758331B01</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Telefoon: 085 060 1737</a>
+                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">KVK:
+                            62307363</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">BTW:
+                            NL854758331B01</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Telefoon:
+                            085 060 1737</a>
                     </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">E-mail: info@ZIP.nl</a></li>
+                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">E-mail:
+                            info@ZIP.nl</a></li>
                 </ul>
             </div>
         </div>

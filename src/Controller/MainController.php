@@ -3,6 +3,8 @@
 namespace App\Controller;
 
 use App\Entity\Subcategorie;
+use App\Repository\ProductsRepository;
+use App\Storage\CartSessionStorage;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -12,10 +14,11 @@ use Symfony\Component\Routing\Annotation\Route;
 class MainController extends AbstractController
 {
     #[Route('/', name: 'app_main')]
-    public function index(EntityManagerInterface $entityManager ,Request $request): Response
+    public function index(EntityManagerInterface $entityManager ,Request $request, CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository): Response
     {
         return $this->render('main/index.html.twig', [
-            'controller_name' => 'MainController',
+            'products' => $productsRepository->findAll(),
+            'amount' => $cartSessionStorage->getNumberOfProductInCart(),
             'shopping_cart'=>$request->getSession()->get('shopping_cart'),
         ]);
     }
