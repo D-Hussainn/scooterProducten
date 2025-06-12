@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ProductsRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -32,6 +34,14 @@ class Products
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
     private ?string $price = null;
+
+    #[ORM\OneToMany(mappedBy: 'product', targetEntity: PurchaseLine::class)]
+    private Collection $purchaseLines;
+
+    public function __construct()
+    {
+        $this->purchaseLines = new ArrayCollection();
+    }
 
 
     public function getId(): ?int
@@ -109,6 +119,36 @@ class Products
     public function setPrice(string $price): static
     {
         $this->price = $price;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PurchaseLine>
+     */
+    public function getPurchaseLines(): Collection
+    {
+        return $this->purchaseLines;
+    }
+
+    public function addPurchaseLine(PurchaseLine $purchaseLine): static
+    {
+        if (!$this->purchaseLines->contains($purchaseLine)) {
+            $this->purchaseLines->add($purchaseLine);
+            $purchaseLine->setProduct($this);
+        }
+
+        return $this;
+    }
+
+    public function removePurchaseLine(PurchaseLine $purchaseLine): static
+    {
+        if ($this->purchaseLines->removeElement($purchaseLine)) {
+            // set the owning side to null (unless already changed)
+            if ($purchaseLine->getProduct() === $this) {
+                $purchaseLine->setProduct(null);
+            }
+        }
 
         return $this;
     }
