@@ -16,10 +16,12 @@ class MainController extends AbstractController
     #[Route('/', name: 'app_main')]
     public function index(EntityManagerInterface $entityManager ,Request $request, CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository): Response
     {
+        $shoppingCart = $cartSessionStorage->getShoppingCart();
+
         return $this->render('main/index.html.twig', [
             'products' => $productsRepository->findAll(),
             'amount' => $cartSessionStorage->getNumberOfProductInCart(),
-            'shopping_cart'=>$request->getSession()->get('shopping_cart'),
+            'shoppingCart'=>$shoppingCart,
         ]);
     }
 

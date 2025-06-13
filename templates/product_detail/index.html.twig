@@ -316,7 +316,9 @@
                                 <h1 class="head-text text-danger">€ {{ productdetail.price }}</h1>
                             </div>
                             <div class="container d-flex justify-content-center">
+                                <a href="{{ path('app_product_add' ,{id:productdetail.id}) }}">
                             <button type="button" class="head-text btn btn-success btn-lg"><i class="bi bi-cart3"></i> In Winkelwagen</button>
+                                </a>
                             </div>
                         </div>
                     </div>

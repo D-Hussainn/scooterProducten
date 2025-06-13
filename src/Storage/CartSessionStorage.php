@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Storage;
-use App\Entity\OrderLine;
+use App\Entity\PurchaseLine;
 use App\Repository\ProductsRepository;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -16,7 +16,7 @@ class CartSessionStorage
      * CartSessionStorage constructor.
      *
      * @return void
-     * @var OrderLine[] $ShoppingCart
+     * @var PurchaseLine[] $ShoppingCart
      */
 
     private $productRepository;
@@ -51,11 +51,11 @@ class CartSessionStorage
 
         if ($this->shoppingCart != null) {
 
-            foreach ($this->shoppingCart as &$orderLine) {
+            foreach ($this->shoppingCart as &$PurchaseLine) {
 
-                $orderLine = unserialize($orderLine);
+                $PurchaseLine = unserialize($PurchaseLine);
 
-                $orderLine->setProduct($this->productRepository->find($orderLine->getProduct()->getId()));
+                $PurchaseLine->setProduct($this->productRepository->find($PurchaseLine->getProduct()->getId()));
 
             }
 
@@ -97,7 +97,7 @@ class CartSessionStorage
 
         if (!$exist) {
 
-            $newOrderLine = new OrderLine();
+            $newOrderLine = new PurchaseLine();
 
             $newOrderLine->setQuantity(1);
 
