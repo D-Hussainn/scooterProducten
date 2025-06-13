@@ -19,6 +19,7 @@
                         <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
                         <li><a href="{{ path('app_contact') }}" class="nav-link px-2 text-light">CONTACT</a></li>
                         <li><a href="{{ path('app_faq') }}" class="nav-link px-2 text-light">FAQ</a></li>
+                        <li><a href="{{ path('app_blogs') }}" class="nav-link px-2 text-light">BLOGS</a></li>
                     </ul>
 
                     <div class="d-flex justify-content-center">
@@ -60,7 +61,7 @@
                                                     Account</a>
                                             </div>
                                             <div class="btn btn-warning checkout-btn w-100 mb-3">
-                                                <a href="{{ path('app_main') }}"
+                                                <a href="{{ path('app_logout') }}"
                                                    class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Logout</a>
                                             </div>
                                         {% else %}
@@ -76,6 +77,7 @@
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>

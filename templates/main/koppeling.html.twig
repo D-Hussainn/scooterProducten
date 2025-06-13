@@ -19,6 +19,7 @@
                         <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
                         <li><a href="{{ path('app_contact') }}" class="nav-link px-2 text-light">CONTACT</a></li>
                         <li><a href="{{ path('app_faq') }}" class="nav-link px-2 text-light">FAQ</a></li>
+                        <li><a href="{{ path('app_blogs') }}" class="nav-link px-2 text-light">BLOGS</a></li>
                     </ul>
 
                     <div class="d-flex justify-content-center">
@@ -60,7 +61,7 @@
                                                     Account</a>
                                             </div>
                                             <div class="btn btn-warning checkout-btn w-100 mb-3">
-                                                <a href="{{ path('app_main') }}"
+                                                <a href="{{ path('app_logout') }}"
                                                    class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Logout</a>
                                             </div>
                                         {% else %}
@@ -76,11 +77,83 @@
                                 </div>
                             </div>
                         </div>
+                        <button class="btn bg-transparent border border-0" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar"
+                                aria-label="Toggle navigation">
+                            <h2><i class="bi bi-cart text-light"></i></h2>
+                        </button>
+
+                        <!-- Shopping Cart Offcanvas -->
+                        <div class="offcanvas offcanvas-end text-bg-white d-flex flex-column rounded-4" tabindex="-1"
+                             id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+                            <div class="offcanvas-header" style="background-color: #f0eeee;">
+                                {% if app.user %}
+                                    <h4 class="mb-0 head-text text-black">Your Cart</h4>
+                                {% else %}
+                                    Your Cart Guest
+                                {% endif %}
+                                <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button>
+                            </div>
+
+                            {% if shoppingCart is empty %}
+                                <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                    <div id="cart-items" class="text-center">
+                                        <div>
+                                            <img src="{{ asset('img/spoon-and-fork.png') }}" style="width: 100px;"
+                                                 alt="">
+                                            <br><br>
+                                            <h5 class="head-text text-black">Your cart is empty</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% else %}
+                                {% for orderLine in shoppingCart %}
+                                    <div class="product-card p-3 shadow-sm border rounded d-flex align-items-center"
+                                         id="cart-item-{{ orderLine.id }}">
+                                        <div class="row w-100 align-items-center">
+                                            <!-- Product Image -->
+                                            <div class="col-3 text-center">
+                                                <img src="{{ asset(orderLine.product.image) }}" alt="Product"
+                                                     class="img-fluid rounded">
+                                            </div>
+                                            <!-- Product Details -->
+                                            <div class="col-6">
+                                                <p class="head-text text-black text-sm mb-1">{{ orderLine.product.name }}</p>
+                                                <span class="badge text-sm"
+                                                      style="background-color: #330c08; color: white; font-weight: 1000;">€ {{ orderLine.product.price }}</span>
+                                                <span class="badge text-sm"
+                                                      style="background-color: #330c08; color: white; font-weight: 1000;">{{ orderLine.quantity }}</span>
+                                            </div>
+                                            <!-- Remove Button -->
+                                            <div class="col-3 text-end">
+                                                <a href="{{ path('app_remove_shopping_cart', {'id': orderLine.product.id}) }}">
+                                                    <button class="btn btn-sm btn-danger"> <i class="bi bi-trash"></i></button>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+
+
+                            <!-- Summary Section -->
+                            <div class="mt-auto p-4 shadow-sm border rounded">
+                                {% set total = 0 %}
+                                {% for item in shoppingCart %}
+                                    {% set itemTotal = item.product.price * item.quantity %}
+                                    {% set total = total + itemTotal %}
+                                {% endfor %}
+                                <h3 class="head-text text-black">Total: €{{ total|number_format(2, ',', '.') }}</h3>
+                                <a href="{{ path('app_checkout') }}">
+                                    <button class="btn btn-warning checkout-btn w-100 mb-3">Proceed to Checkout</button>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </header>    </div>
     </header>
     <main>
         <div class="container-fluid bg-white">

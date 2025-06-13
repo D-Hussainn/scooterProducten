@@ -5,7 +5,7 @@
 {% block body %}
     <link>
     <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
-    <header>
+    <header class="sticky-top">
         <div class="header">
             <div class="container">
                 <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
@@ -17,7 +17,9 @@
 
                     <ul class="nav col-12 col-md-auto justify-content-center">
                         <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
-                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                        <li><a href="{{ path('app_contact') }}" class="nav-link px-2 text-light">CONTACT</a></li>
+                        <li><a href="{{ path('app_faq') }}" class="nav-link px-2 text-light">FAQ</a></li>
+                        <li><a href="{{ path('app_blogs') }}" class="nav-link px-2 text-light">BLOGS</a></li>
                     </ul>
 
                     <div class="d-flex justify-content-center">
@@ -33,7 +35,11 @@
                              id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
                             <div class="offcanvas-header" style="background-color: #f0eeee;">
                                 <h4 class="mb-0 head-text text-black">
-
+                                    {% if app.user %}                                        &nbsp;
+                                        {{ app.user.firstName }} {{ app.user.lastName }}
+                                    {% else %}
+                                        Guest Account
+                                    {% endif %}
                                 </h4>
                                 <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
                                         aria-label="Close"></button>
@@ -42,14 +48,35 @@
                             <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
                                 <div class="head-text text-black">
                                     <div id="cart-items" class="text-center">
-
+                                        {% if app.user %}
+                                            <!-- Show user name when logged in -->
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
+                                                    Orders</a>
+                                            </div>
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_main') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
+                                                    Account</a>
+                                            </div>
+                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
+                                                <a href="{{ path('app_logout') }}"
+                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Logout</a>
+                                            </div>
+                                        {% else %}
+                                            <img src="{{ asset('img/account.png') }}" style="width: 200px;" alt="">
+                                            <a href="{{ path('app_login') }}">
+                                                <button class="btn btn-warning checkout-btn w-100 mb-3">Login</button>
+                                            </a>
+                                            <a href="{{ path('app_register') }}">
+                                                <button class="btn btn-warning checkout-btn w-100 mb-3">Sign up</button>
+                                            </a>
+                                        {% endif %}
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-
-                        <!-- Shopping Cart Button (Always Visible) -->
                         <button class="btn bg-transparent border border-0" type="button" data-bs-toggle="offcanvas"
                                 data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar"
                                 aria-label="Toggle navigation">
@@ -60,11 +87,68 @@
                         <div class="offcanvas offcanvas-end text-bg-white d-flex flex-column rounded-4" tabindex="-1"
                              id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
                             <div class="offcanvas-header" style="background-color: #f0eeee;">
-
+                                {% if app.user %}
+                                    <h4 class="mb-0 head-text text-black">Your Cart</h4>
+                                {% else %}
+                                    Your Cart Guest
+                                {% endif %}
                                 <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas"
                                         aria-label="Close"></button>
                             </div>
+
+                            {% if shoppingCart is empty %}
+                                <div class="offcanvas-body flex-grow-1 overflow-auto d-flex justify-content-center align-items-center">
+                                    <div id="cart-items" class="text-center">
+                                        <div>
+                                            <img src="{{ asset('img/spoon-and-fork.png') }}" style="width: 100px;"
+                                                 alt="">
+                                            <br><br>
+                                            <h5 class="head-text text-black">Your cart is empty</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% else %}
+                                {% for orderLine in shoppingCart %}
+                                    <div class="product-card p-3 shadow-sm border rounded d-flex align-items-center"
+                                         id="cart-item-{{ orderLine.id }}">
+                                        <div class="row w-100 align-items-center">
+                                            <!-- Product Image -->
+                                            <div class="col-3 text-center">
+                                                <img src="{{ asset(orderLine.product.image) }}" alt="Product"
+                                                     class="img-fluid rounded">
+                                            </div>
+                                            <!-- Product Details -->
+                                            <div class="col-6">
+                                                <p class="head-text text-black text-sm mb-1">{{ orderLine.product.name }}</p>
+                                                <span class="badge text-sm"
+                                                      style="background-color: #330c08; color: white; font-weight: 1000;">€ {{ orderLine.product.price }}</span>
+                                                <span class="badge text-sm"
+                                                      style="background-color: #330c08; color: white; font-weight: 1000;">{{ orderLine.quantity }}</span>
+                                            </div>
+                                            <!-- Remove Button -->
+                                            <div class="col-3 text-end">
+                                                <a href="{{ path('app_remove_shopping_cart', {'id': orderLine.product.id}) }}">
+                                                    <button class="btn btn-sm btn-danger"> <i class="bi bi-trash"></i></button>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+
+
                             <!-- Summary Section -->
+                            <div class="mt-auto p-4 shadow-sm border rounded">
+                                {% set total = 0 %}
+                                {% for item in shoppingCart %}
+                                    {% set itemTotal = item.product.price * item.quantity %}
+                                    {% set total = total + itemTotal %}
+                                {% endfor %}
+                                <h3 class="head-text text-black">Total: €{{ total|number_format(2, ',', '.') }}</h3>
+                                <a href="{{ path('app_checkout') }}">
+                                    <button class="btn btn-warning checkout-btn w-100 mb-3">Proceed to Checkout</button>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
