@@ -228,8 +228,11 @@ class CartSessionStorage
 
                 if ($orderLine->getProduct()->getId() == $product_id) {
 
-                    unset($this->shoppingCart[$key]);
-
+                    if ($orderLine->getQuantity() <= 1 ){
+                        unset($this->shoppingCart[$key]);
+                    } else {
+                        $orderLine->setQuantity($orderLine->getQuantity() -1);
+                    }
                 }
 
             }

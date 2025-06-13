@@ -32,4 +32,12 @@ class CardController extends AbstractController
             'totalPrice' => $cartSessionStorage->getTotalPrice(),
         ]);
     }
+
+    #[Route('/cart/remove/{id}', name: 'app_remove_shopping_cart')]
+    public function remove(CartSessionStorage $cartSessionStorage, int $id): Response
+    {
+       $cartSessionStorage->removeProductFromCart($id);
+
+        return $this->redirectToRoute('app_main');
+    }
 }
