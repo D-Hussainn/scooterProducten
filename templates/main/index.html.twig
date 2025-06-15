@@ -36,7 +36,8 @@
                              id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
                             <div class="offcanvas-header" style="background-color: #f0eeee;">
                                 <h4 class="mb-0 head-text text-black">
-                                    {% if app.user %}                                        &nbsp;
+                                    {% if app.user %}
+                                        &nbsp;
                                         {{ app.user.firstName }} {{ app.user.lastName }}
                                     {% else %}
                                         Guest Account
@@ -52,14 +53,9 @@
                                         {% if app.user %}
                                             <!-- Show user name when logged in -->
                                             <div class="btn btn-warning checkout-btn w-100 mb-3">
-                                                <a href="{{ path('app_main') }}"
+                                                <a href="{{ path('app_user_status') }}"
                                                    class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
                                                     Orders</a>
-                                            </div>
-                                            <div class="btn btn-warning checkout-btn w-100 mb-3">
-                                                <a href="{{ path('app_main') }}"
-                                                   class=" head-text text-black link-offset-2 link-underline link-underline-opacity-0">Your
-                                                    Account</a>
                                             </div>
                                             <div class="btn btn-warning checkout-btn w-100 mb-3">
                                                 <a href="{{ path('app_logout') }}"
