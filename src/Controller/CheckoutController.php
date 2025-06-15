@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Purchase;
 use App\Form\CheckoutType;
 use App\Repository\ProductsRepository;
 use App\Storage\CartSessionStorage;
@@ -15,12 +16,11 @@ use Symfony\Component\Routing\Annotation\Route;
 class CheckoutController extends AbstractController
 {
     #[Route('/checkout', name: 'app_checkout')]
-    public function index(Request $request, SessionInterface $session, EntityManagerInterface $em, CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository): Response
+    public function index(Request $request, SessionInterface $session, EntityManagerInterface $entityManager, CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository): Response
     {
         $shoppingCart = $cartSessionStorage->getShoppingCart();
-
-        // Create the checkout form
-        $form = $this->createForm(CheckoutType::class);
+        $order= new Purchase();
+        $form = $this->createForm(CheckoutType::class,$order);
 
         if ($this->getUser()) {
             $user = $this->getUser(); // Get logged-in user
@@ -34,9 +34,29 @@ class CheckoutController extends AbstractController
             $form->get('zipp_code')->setData($user->getZipCode());
         }
 
+        $form=$form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $order=$form->getData();
+            $order->setDate(new \DateTime());
+            if ($this->getUser()) {
+                $order->setUser($this->getUser()); // <-- ADD THIS LINE
+            }
+            foreach ($shoppingCart as $productline) {
+                $order->addPurchaseLine($productline);
+                $entityManager->persist($productline);
+            }
+            $entityManager->persist($order);
+            $entityManager->flush();
+            $cartSessionStorage->clearShoppingCart();
+            $this->addFlash('success', 'Your order has been placed!');
+            return $this->redirectToRoute('app_main');
+        }
+
         return $this->render('checkout/index.html.twig', [
             'form' => $form->createView(),
             'shoppingCart'=>$shoppingCart,
+            'amount'=>$cartSessionStorage->getNumberOfProductInCart(),
+            'totalPrice'=>$cartSessionStorage->getTotalPrice(),
 
         ]);
     }

@@ -16,28 +16,35 @@ class CheckoutType extends AbstractType
         $builder
             ->add('email', TextType::class, [
                 'label' => 'email Name',
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter email']
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter email'],
+                'mapped' => false,
+
             ])
             ->add('firstName', TextType::class, [
                 'label' => 'firstName',
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter first name']
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter first name'],
+                'mapped' => false,
             ])
             ->add('lastName', TextType::class, [
                 'label' => 'lastName',
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter last name']
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter last name'],
+                'mapped' => false,
             ])
             ->add('phoneNumber', NumberType::class, [
                 'label' => 'phoneNumber',
                 'attr' => ['class' => 'form-control', 'placeholder' => 'Enter phonenumber'],
+                'mapped' => false,
 
             ])
             ->add('address', TextType::class, [
                 'label' => 'address',
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter address']
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter address'],
+                'mapped' => false,
             ])
             ->add('zipp_code', TextType::class, [
                 'label' => 'zipp_code',
-                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter zip code']
+                'attr' => ['class' => 'form-control', 'placeholder' => 'Enter zip code'],
+                'mapped' => false,
             ]);
             // Only one Choice field for Delivery/Pickup Method
 //            ->add('deliveryMethod', ChoiceType::class, [
