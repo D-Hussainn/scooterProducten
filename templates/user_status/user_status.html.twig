@@ -179,19 +179,20 @@
                                 <img src="{{ orderLine.product.image }}" alt="Parts Image"
                                      style="width: 80px; height: 80px;">
                             </td>
-                            <td>{{ orderLine.product.price }}</td>
+                            <td>€ {{ orderLine.product.price }}</td>
                             <td>{{ orderLine.quantity }}</td>
 
                             <td>{{ order.status }}</td>
                             <td>
+                                <a href="">
+                                    <button class="head-text btn" style="background-color: #331302FF;">
+                                        <i class="bi bi-binoculars"></i>
+                                    </button>
+                                </a>
                             </td>
                         </tr>
                     {% endfor %}
-                    <a href="">
-                        <button class="head-text btn" style="background-color: #331302FF;">
-                            <i class="bi bi-binoculars"></i>
-                        </button>
-                    </a>
+
 
                 {% endfor %}
                 </tbody>
