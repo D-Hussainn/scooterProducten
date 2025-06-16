@@ -76,4 +76,5 @@ class UserStatusController extends AbstractController
 
         ]);
     }
+
 }

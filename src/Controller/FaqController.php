@@ -17,7 +17,7 @@ class FaqController extends AbstractController
     {
         $shoppingCart = $cartSessionStorage->getShoppingCart();
 
-        return $this->render('faq/index.html.twig', [
+        return $this->render('faq/admin.html.twig', [
             'shoppingCart'=>$shoppingCart,
         ]);
     }

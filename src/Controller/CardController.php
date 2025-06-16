@@ -14,7 +14,7 @@ class CardController extends AbstractController
     {
         $shoppingCart = $cartSessionStorage->getShoppingCart();
 
-        return $this->render('card/index.html.twig', [
+        return $this->render('card/admin.html.twig', [
             'shoppingCart' => $shoppingCart,
             'amount' => $cartSessionStorage->getNumberOfProductInCart(),
             'totalPrice' => $cartSessionStorage->getTotalPrice(),
@@ -26,7 +26,7 @@ class CardController extends AbstractController
     {
         $shoppingCart = $cartSessionStorage->getShoppingCart();
 
-        return $this->render('card/index.html.twig', [
+        return $this->render('card/admin.html.twig', [
             'shoppingCart' => $shoppingCart,
             'amount' => $cartSessionStorage->getNumberOfProductInCart(),
             'totalPrice' => $cartSessionStorage->getTotalPrice(),

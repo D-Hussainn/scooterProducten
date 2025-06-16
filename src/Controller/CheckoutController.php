@@ -53,7 +53,7 @@ class CheckoutController extends AbstractController
             return $this->redirectToRoute('app_main');
         }
 
-        return $this->render('checkout/index.html.twig', [
+        return $this->render('checkout/admin.html.twig', [
             'form' => $form->createView(),
             'shoppingCart'=>$shoppingCart,
             'amount'=>$cartSessionStorage->getNumberOfProductInCart(),

@@ -17,7 +17,7 @@ class ContactController extends AbstractController
     {
         $shoppingCart = $cartSessionStorage->getShoppingCart();
 
-        return $this->render('contact/index.html.twig', [
+        return $this->render('contact/admin.html.twig', [
             'shoppingCart'=>$shoppingCart,
         ]);
     }

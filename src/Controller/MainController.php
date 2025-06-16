@@ -18,7 +18,7 @@ class MainController extends AbstractController
     {
         $shoppingCart = $cartSessionStorage->getShoppingCart();
 
-        return $this->render('main/index.html.twig', [
+        return $this->render('main/admin.html.twig', [
             'products' => $productsRepository->findAll(),
             'amount' => $cartSessionStorage->getNumberOfProductInCart(),
             'shoppingCart'=>$shoppingCart,
