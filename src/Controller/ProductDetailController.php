@@ -17,7 +17,7 @@ class ProductDetailController extends AbstractController
     {
         $productdetails = $entityManager->getRepository(Products::class)->findBy(['id' =>  $id]);
         $shoppingCart = $cartSessionStorage->getShoppingCart();
-        return $this->render('product_detail/admin.html.twig', [
+        return $this->render('product_detail/index.html.twig', [
             'productdetails' => $productdetails,
             'id' => $id,
             'shoppingCart'=>$shoppingCart,
