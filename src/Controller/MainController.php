@@ -14,7 +14,7 @@ use Symfony\Component\Routing\Annotation\Route;
 class MainController extends AbstractController
 {
     #[Route('/', name: 'app_main')]
-    public function index(EntityManagerInterface $entityManager ,Request $request, CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository): Response
+    public function index(CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository): Response
     {
         $shoppingCart = $cartSessionStorage->getShoppingCart();
 

@@ -24,6 +24,7 @@ class UserStatusController extends AbstractController
             'controller_name' => 'UserStatusController',
             'shoppingCart'=>$shoppingCart,
             'orders'=>$orders,
+            'products' => $productsRepository->findAll(),
 
         ]);
     }
