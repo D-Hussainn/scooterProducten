@@ -15,7 +15,7 @@ use Symfony\Component\Routing\Annotation\Route;
 class AdminController extends AbstractController
 {
     #[Route('/admin', name: 'app_admin')]
-    public function index(EntityManagerInterface $entityManager ,Request $request, CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository, PurchaseRepository $purchaseRepository): Response
+    public function index(EntityManagerInterface $entityManager, ProductsRepository $productsRepository, PurchaseRepository $purchaseRepository): Response
     {
         $orders = $entityManager->getRepository(Purchase::class)->findAll();
         return $this->render('admin/admin.html.twig', [

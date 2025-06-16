@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Gegenereerd op: 16 jun 2025 om 14:41
--- Serverversie: 10.4.32-MariaDB
--- PHP-versie: 8.2.12
+-- Generation Time: Jun 16, 2025 at 07:02 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -26,9 +26,10 @@ USE `freaks`;
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `doctrine_migration_versions`
+-- Table structure for table `doctrine_migration_versions`
 --
 
+DROP TABLE IF EXISTS `doctrine_migration_versions`;
 CREATE TABLE `doctrine_migration_versions` (
   `version` varchar(191) NOT NULL,
   `executed_at` datetime DEFAULT NULL,
@@ -36,7 +37,7 @@ CREATE TABLE `doctrine_migration_versions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
--- Gegevens worden geëxporteerd voor tabel `doctrine_migration_versions`
+-- Dumping data for table `doctrine_migration_versions`
 --
 
 INSERT INTO `doctrine_migration_versions` (`version`, `executed_at`, `execution_time`) VALUES
@@ -55,9 +56,10 @@ INSERT INTO `doctrine_migration_versions` (`version`, `executed_at`, `execution_
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `messenger_messages`
+-- Table structure for table `messenger_messages`
 --
 
+DROP TABLE IF EXISTS `messenger_messages`;
 CREATE TABLE `messenger_messages` (
   `id` bigint(20) NOT NULL,
   `body` longtext NOT NULL,
@@ -71,9 +73,10 @@ CREATE TABLE `messenger_messages` (
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `products`
+-- Table structure for table `products`
 --
 
+DROP TABLE IF EXISTS `products`;
 CREATE TABLE `products` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -85,7 +88,7 @@ CREATE TABLE `products` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Gegevens worden geëxporteerd voor tabel `products`
+-- Dumping data for table `products`
 --
 
 INSERT INTO `products` (`id`, `name`, `image`, `brand`, `number`, `category_id`, `price`) VALUES
@@ -270,9 +273,10 @@ INSERT INTO `products` (`id`, `name`, `image`, `brand`, `number`, `category_id`,
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `purchase`
+-- Table structure for table `purchase`
 --
 
+DROP TABLE IF EXISTS `purchase`;
 CREATE TABLE `purchase` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
@@ -281,7 +285,7 @@ CREATE TABLE `purchase` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Gegevens worden geëxporteerd voor tabel `purchase`
+-- Dumping data for table `purchase`
 --
 
 INSERT INTO `purchase` (`id`, `user_id`, `date`, `status`) VALUES
@@ -291,9 +295,10 @@ INSERT INTO `purchase` (`id`, `user_id`, `date`, `status`) VALUES
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `purchase_line`
+-- Table structure for table `purchase_line`
 --
 
+DROP TABLE IF EXISTS `purchase_line`;
 CREATE TABLE `purchase_line` (
   `id` int(11) NOT NULL,
   `purchase_id` int(11) NOT NULL,
@@ -302,7 +307,7 @@ CREATE TABLE `purchase_line` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Gegevens worden geëxporteerd voor tabel `purchase_line`
+-- Dumping data for table `purchase_line`
 --
 
 INSERT INTO `purchase_line` (`id`, `purchase_id`, `product_id`, `quantity`) VALUES
@@ -313,9 +318,10 @@ INSERT INTO `purchase_line` (`id`, `purchase_id`, `product_id`, `quantity`) VALU
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `subcategorie`
+-- Table structure for table `subcategorie`
 --
 
+DROP TABLE IF EXISTS `subcategorie`;
 CREATE TABLE `subcategorie` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -324,7 +330,7 @@ CREATE TABLE `subcategorie` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Gegevens worden geëxporteerd voor tabel `subcategorie`
+-- Dumping data for table `subcategorie`
 --
 
 INSERT INTO `subcategorie` (`id`, `name`, `image`, `category`) VALUES
@@ -416,9 +422,10 @@ INSERT INTO `subcategorie` (`id`, `name`, `image`, `category`) VALUES
 -- --------------------------------------------------------
 
 --
--- Tabelstructuur voor tabel `user`
+-- Table structure for table `user`
 --
 
+DROP TABLE IF EXISTS `user`;
 CREATE TABLE `user` (
   `id` int(11) NOT NULL,
   `email` varchar(180) NOT NULL,
@@ -432,24 +439,25 @@ CREATE TABLE `user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Gegevens worden geëxporteerd voor tabel `user`
+-- Dumping data for table `user`
 --
 
 INSERT INTO `user` (`id`, `email`, `roles`, `password`, `first_name`, `last_name`, `phone_number`, `address`, `zip_code`) VALUES
-(1, 'daantjeyannick@gmail.com', '[]', '$2y$13$PWaTsO/C8MC3oMJNW55yMegd2rM0uU3juXPaoavuqkY4GXtoYJQvO', 'Yannick', 'Daantje', '0613665333', 'Hellingen21', '3086EK');
+(1, 'daantjeyannick@gmail.com', '[]', '$2y$13$PWaTsO/C8MC3oMJNW55yMegd2rM0uU3juXPaoavuqkY4GXtoYJQvO', 'Yannick', 'Daantje', '0613665333', 'Hellingen21', '3086EK'),
+(2, 'admin@admin.com', '[\"ROLE_ADMIN\"]', '$2y$13$dwCO2YaBaMRw33u.dXPmfum9As1nYBhf65NR135CiZFDLc/A.IxqO', 'admin', 'adim', '05123456789', 'denhaag', '3086EK');
 
 --
--- Indexen voor geëxporteerde tabellen
+-- Indexes for dumped tables
 --
 
 --
--- Indexen voor tabel `doctrine_migration_versions`
+-- Indexes for table `doctrine_migration_versions`
 --
 ALTER TABLE `doctrine_migration_versions`
   ADD PRIMARY KEY (`version`);
 
 --
--- Indexen voor tabel `messenger_messages`
+-- Indexes for table `messenger_messages`
 --
 ALTER TABLE `messenger_messages`
   ADD PRIMARY KEY (`id`),
@@ -458,20 +466,20 @@ ALTER TABLE `messenger_messages`
   ADD KEY `IDX_75EA56E016BA31DB` (`delivered_at`);
 
 --
--- Indexen voor tabel `products`
+-- Indexes for table `products`
 --
 ALTER TABLE `products`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexen voor tabel `purchase`
+-- Indexes for table `purchase`
 --
 ALTER TABLE `purchase`
   ADD PRIMARY KEY (`id`),
   ADD KEY `IDX_6117D13BA76ED395` (`user_id`);
 
 --
--- Indexen voor tabel `purchase_line`
+-- Indexes for table `purchase_line`
 --
 ALTER TABLE `purchase_line`
   ADD PRIMARY KEY (`id`),
@@ -479,70 +487,70 @@ ALTER TABLE `purchase_line`
   ADD KEY `IDX_A1A77C954584665A` (`product_id`);
 
 --
--- Indexen voor tabel `subcategorie`
+-- Indexes for table `subcategorie`
 --
 ALTER TABLE `subcategorie`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexen voor tabel `user`
+-- Indexes for table `user`
 --
 ALTER TABLE `user`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `UNIQ_8D93D649E7927C74` (`email`);
 
 --
--- AUTO_INCREMENT voor geëxporteerde tabellen
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT voor een tabel `messenger_messages`
+-- AUTO_INCREMENT for table `messenger_messages`
 --
 ALTER TABLE `messenger_messages`
   MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT voor een tabel `products`
+-- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=178;
 
 --
--- AUTO_INCREMENT voor een tabel `purchase`
+-- AUTO_INCREMENT for table `purchase`
 --
 ALTER TABLE `purchase`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT voor een tabel `purchase_line`
+-- AUTO_INCREMENT for table `purchase_line`
 --
 ALTER TABLE `purchase_line`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT voor een tabel `subcategorie`
+-- AUTO_INCREMENT for table `subcategorie`
 --
 ALTER TABLE `subcategorie`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=114;
 
 --
--- AUTO_INCREMENT voor een tabel `user`
+-- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- Beperkingen voor geëxporteerde tabellen
+-- Constraints for dumped tables
 --
 
 --
--- Beperkingen voor tabel `purchase`
+-- Constraints for table `purchase`
 --
 ALTER TABLE `purchase`
   ADD CONSTRAINT `FK_6117D13BA76ED395` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`);
 
 --
--- Beperkingen voor tabel `purchase_line`
+-- Constraints for table `purchase_line`
 --
 ALTER TABLE `purchase_line`
   ADD CONSTRAINT `FK_A1A77C954584665A` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`),

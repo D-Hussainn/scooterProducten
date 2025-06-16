@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Annotation\Route;
 class ProductsController extends AbstractController
 {
     #[Route('/products/{category_id}', name: 'app_products')]
-    public function products(EntityManagerInterface $entityManager, $category_id, CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository): Response
+    public function products(EntityManagerInterface $entityManager, $category_id, CartSessionStorage $cartSessionStorage): Response
     {
         $products = $entityManager->getRepository(Products::class)->findBy(['categoryId' =>  $category_id]);
         $shoppingCart = $cartSessionStorage->getShoppingCart();
