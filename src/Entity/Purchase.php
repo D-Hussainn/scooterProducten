@@ -26,6 +26,9 @@ class Purchase
     #[ORM\OneToMany(mappedBy: 'purchase', targetEntity: PurchaseLine::class)]
     private Collection $purchaseLines;
 
+    #[ORM\Column(length: 255)]
+    private ?string $status = null;
+
     public function __construct()
     {
         $this->purchaseLines = new ArrayCollection();
@@ -86,6 +89,18 @@ class Purchase
                 $purchaseLine->setPurchase(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+
+    public function setStatus(string $status): static
+    {
+        $this->status = $status;
 
         return $this;
     }

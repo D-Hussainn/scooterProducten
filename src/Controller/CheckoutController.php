@@ -38,6 +38,7 @@ class CheckoutController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $order=$form->getData();
             $order->setDate(new \DateTime());
+            $order->setStatus("We have received your order");
             if ($this->getUser()) {
                 $order->setUser($this->getUser()); // <-- ADD THIS LINE
             }

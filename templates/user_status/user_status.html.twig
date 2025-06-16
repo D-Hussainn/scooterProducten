@@ -172,27 +172,26 @@
                 </thead>
                 <tbody>
                 {% for order in orders %}
-                    {% for orderLine in order.product %}
+
                         <tr>
-                            <th>{{ order.orderNumber }}</th>
                             <td>
-                                {% if pizzaPurchase.pizza.image2 %}
-                                    <img src="{{ asset(pizzaPurchase.pizza.image2) }}" alt="Pizza Image"
+                                {% if orderLine.product.image %}
+                                    <img src="" alt="Pizza Image"
                                          style="width: 80px; height: 80px;">
                                 {% else %}
                                     No Image Available
                                 {% endif %}
                             </td>
-                            <td>{{ pizzaPurchase.pizza.price }}</td>
-                            <td>{{ pizzaPurchase.status }}</td>
-                            <td><a href="{{ path('app_user_status_detail', {'id': pizzaPurchase.id}) }}">
+                            <td>{{ order.product.price }}</td>
+                            <td>{{ order.status }}</td>
+                            <td><a href="">
                                     <button class="head-text btn" style="background-color: #331302FF;">
                                         <i class="bi bi-binoculars"></i>
                                     </button>
                                 </a>
                             </td>
                         </tr>
-                    {% endfor %}
+
                 {% endfor %}
                 </tbody>
             </table>
