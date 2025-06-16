@@ -168,7 +168,6 @@
                     <th scope="col">Price</th>
                     <th scope="col">Amount</th>
                     <th scope="col">Status</th>
-                    <th scope="col">detail</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -181,19 +180,9 @@
                             </td>
                             <td>€ {{ orderLine.product.price }}</td>
                             <td>{{ orderLine.quantity }}</td>
-
                             <td>{{ order.status }}</td>
-                            <td>
-                                <a href="">
-                                    <button class="head-text btn" style="background-color: #331302FF;">
-                                        <i class="bi bi-binoculars"></i>
-                                    </button>
-                                </a>
-                            </td>
                         </tr>
                     {% endfor %}
-
-
                 {% endfor %}
                 </tbody>
             </table>
