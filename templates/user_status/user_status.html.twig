@@ -183,7 +183,10 @@
                             <td>{{ order.status }}</td>
                         </tr>
                     {% endfor %}
+                {% else %}
+                    <h1 class="head-text text-black">You have no orders</h1>
                 {% endfor %}
+
                 </tbody>
             </table>
         </div>

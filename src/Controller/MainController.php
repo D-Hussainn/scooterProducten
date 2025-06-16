@@ -18,12 +18,29 @@ class MainController extends AbstractController
     {
         $shoppingCart = $cartSessionStorage->getShoppingCart();
 
+        if ($this->getUser()) {
+            if ($this->isGranted("ROLE_ADMIN")) {
+                return $this->redirectToRoute('app_admin');
+            }
+            // 👇 Return for logged-in normal users
+            return $this->render('main/index.html.twig', [
+                'products' => $productsRepository->findAll(),
+                'amount' => $cartSessionStorage->getNumberOfProductInCart(),
+                'shoppingCart' => $shoppingCart,
+            ]);
+        }
+
+        // 👇 Return for not logged-in users
         return $this->render('main/index.html.twig', [
             'products' => $productsRepository->findAll(),
             'amount' => $cartSessionStorage->getNumberOfProductInCart(),
-            'shoppingCart'=>$shoppingCart,
+            'shoppingCart' => $shoppingCart,
         ]);
     }
+
+
+
+
 
     // New route for cilinder.html.twig
     #[Route('/cilinder', name: 'app_cilinder')]

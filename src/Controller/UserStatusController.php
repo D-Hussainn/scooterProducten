@@ -18,7 +18,21 @@ class UserStatusController extends AbstractController
     #[Route('/user/status', name: 'app_user_status')]
     public function index(EntityManagerInterface $entityManager ,Request $request, CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository, PurchaseRepository $purchaseRepository): Response
     {
-        $orders = $entityManager->getRepository(Purchase::class)->findAll();
+        // Get the logged-in user (modify based on your authentication setup)
+        $user = $this->getUser();
+
+        $orders = $entityManager->getRepository(Purchase::class)
+            ->createQueryBuilder('p')
+            ->leftJoin('p.purchaseLines', 'pp') // this must match your Purchase entity property name
+            ->addSelect('pp')
+            ->leftJoin('pp.product', 'pz') // assuming 'product' is the correct property name in PurchaseLine
+            ->addSelect('pz')
+            ->where('p.user = :user') // ✅ Correct way to filter by user
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
+
+
 
 
         $shoppingCart = $cartSessionStorage->getShoppingCart();
