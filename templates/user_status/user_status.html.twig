@@ -166,6 +166,7 @@
                 <tr>
                     <th scope="col">Order Number</th>
                     <th scope="col">Price</th>
+                    <th scope="col">Amount</th>
                     <th scope="col">Status</th>
                     <th scope="col">detail</th>
                 </tr>
@@ -175,10 +176,11 @@
                     {% for orderLine in order.purchaseLines %}
                         <tr>
                             <td>
-                                <img src="{{ orderLine.product.image }}" alt="Pizza Image"
+                                <img src="{{ orderLine.product.image }}" alt="Parts Image"
                                      style="width: 80px; height: 80px;">
                             </td>
                             <td>{{ orderLine.product.price }}</td>
+                            <td>{{ orderLine.quantity }}</td>
 
                             <td>{{ order.status }}</td>
                             <td>
