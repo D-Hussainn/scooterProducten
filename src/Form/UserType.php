@@ -12,6 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File;
+use Symfony\Component\Form\CallbackTransformer;
 
 class UserType extends AbstractType
 {
@@ -22,7 +23,6 @@ class UserType extends AbstractType
                 'label' => 'email Name',
                 'attr' => ['class' => 'form-control', 'placeholder' => 'Enter email']
             ])
-
             ->add('firstName', TextType::class, [
                 'label' => 'firstName',
                 'attr' => ['class' => 'form-control', 'placeholder' => 'Enter first name']
@@ -43,8 +43,32 @@ class UserType extends AbstractType
             ->add('zip_code', TextType::class, [
                 'label' => 'zip_code',
                 'attr' => ['class' => 'form-control', 'placeholder' => 'Enter zip code']
+            ])
+            ->add('roles', ChoiceType::class, [
+                'label' => 'Role',
+                'choices' => [
+                    'User' => 'ROLE_USER',
+                    'Admin' => 'ROLE_ADMIN',
+                    'Medewerker' => 'ROLE_ASSISTANT',
+                ],
+                'expanded' => false,  // false = dropdown
+                'multiple' => false,  // only one can be selected
+                'attr' => ['class' => 'form-control'],
             ]);
+        $builder->get('roles')
+            ->addModelTransformer(new CallbackTransformer(
+                function ($rolesArray) {
+                    // transform the array to a single string (first role)
+                    return $rolesArray[0] ?? null;
+                },
+                function ($rolesString) {
+                    // transform the string back to an array
+                    return [$rolesString];
+                }
+            ));
     }
+
+
 
     public function configureOptions(OptionsResolver $resolver): void
     {

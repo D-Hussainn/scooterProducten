@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello MainController!{% endblock %}
+
+{% block body %}
+
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+
+    <header class="sticky-top">
+        <div class="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
+                    <div>
+                        <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
+                        </a>
+                    </div>
+
+                    <ul class="nav col-12 col-md-auto justify-content-center">
+                        <li><a href="{{ path('app_admin') }}" class="nav-link px-2 text-light">Users</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">Orders</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">Products</a></li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container mt-5 mb-5">
+            <div class="row justify-content-center align-items-center">
+                <!-- Centering the content horizontally and vertically -->
+                <div class="col-md-8"> <!-- Left column -->
+                    {{ form_start(form, {'attr': {'enctype': 'multipart/form-data', 'class': 'needs-validation'}}) }}
+                    <!-- Main Content -->
+                    <div class="pt-4">
+                        <h1 class="head-text text-black text-center">Account Settings</h1>
+                        <hr>
+                        <div class="mb-4">
+                            <h4 class="head-text text-black text-center">Account Information</h4>
+                            <div class="mb-3">
+                                {{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(form.email, {'attr': {'class': 'form-control form-control-sm', 'placeholder': 'Enter email'}}) }}
+                                {{ form_errors(form.email) }}
+                            </div>
+                        </div>
+
+                        <!-- Personal Details -->
+                        <div class="mb-4">
+                            <h4 class="head-text text-black text-center">Personal Details</h4>
+                            <div class="row">
+                                <div class="mb-3 col-md-6">
+                                    {{ form_label(form.firstName, 'First Name', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.firstName, {'attr': {'class': 'form-control form-control-sm', 'placeholder': 'Enter First Name'}}) }}
+                                    {{ form_errors(form.firstName) }}
+                                </div>
+                                <div class="mb-3 col-md-6">
+                                    {{ form_label(form.lastName, 'Last Name', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.lastName, {'attr': {'class': 'form-control form-control-sm', 'placeholder': 'Enter Last Name'}}) }}
+                                    {{ form_errors(form.lastName) }}
+                                </div>
+                                <div class="mb-3 col-md-6">
+                                    {{ form_label(form.phoneNumber, 'Phone Number', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.phoneNumber, {'attr': {'class': 'form-control form-control-sm', 'placeholder': 'Enter Phone Number'}}) }}
+                                    {{ form_errors(form.phoneNumber) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Address Section -->
+                        <div>
+                            <h4 class="head-text text-black text-center">Address</h4>
+                            <div class="row">
+                                <div class="mb-3 col-md-6">
+                                    {{ form_label(form.address, 'Address', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.address, {'attr': {'class': 'form-control form-control-sm', 'placeholder': 'Enter address'}}) }}
+                                    {{ form_errors(form.address) }}
+                                </div>
+                                <div class="mb-3 col-md-6">
+                                    {{ form_label(form.zip_code, 'Zip Code', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.zip_code, {'attr': {'class': 'form-control form-control-sm', 'placeholder': 'Enter zip code'}}) }}
+                                    {{ form_errors(form.zip_code) }}
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="head-text text-black text-center">Roles</h4>
+                            <div class="row">
+                                <div class="mb-3 col-md-6">
+                                    {{ form_label(form.roles, 'roles', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.roles, {'attr': {'class': 'form-select'}}) }}
+                                    {{ form_errors(form.roles) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Profile Picture Upload Section -->
+
+                    </div>
+
+                </div>
+
+                <!-- Right column (optional, but the button should be removed here) -->
+
+
+                <div class="text-center">
+                    <button class="btn btn-primary" type="submit" name="send" value="Updaten">Update</button>
+                </div>
+            </div>
+            {{ form_end(form) }} <!-- End of the form -->
+        </div>
+
+    </main>
+
+
+
+
+{% endblock %}

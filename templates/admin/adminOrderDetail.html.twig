@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello MainController!{% endblock %}
+
+{% block body %}
+
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+
+    <header class="sticky-top">
+        <div class="header">
+            <div class="container">
+                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3">
+                    <div>
+                        <a href="{{ path('app_main') }}" class="d-inline-flex text-decoration-none">
+                            <img class="img-logo" src="{{ asset('media/image/logo-white.png') }}" alt="">
+                        </a>
+                    </div>
+
+                    <ul class="nav col-12 col-md-auto justify-content-center">
+                        <li><a href="{{ path('app_admin') }}" class="nav-link px-2 text-light">Users</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">Orders</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">Products</a></li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center">
+                        <!-- User Account Button -->
+                        <button class="btn" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+                            <h2><i class="bi bi-person-circle text-light"></i></h2>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <h1 class="head-text text-black">Your orders</h1>
+            <br>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for order in orders %}
+                    {% for orderLine in order.purchaseLines %}
+                        <tr>
+                            <td>
+                                <img src="{{ orderLine.product.image }}" alt="Parts Image"
+                                     style="width: 80px; height: 80px;">
+                            </td>
+
+                            <td>{{ orderLine.quantity }}</td>
+
+                            <td>{{ order.status }}</td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <h1 class="head-text text-black">You have no orders</h1>
+                {% endfor %}
+                
+
+                </tbody>
+            </table>
+        </div>
+    </main>
+{% endblock %}

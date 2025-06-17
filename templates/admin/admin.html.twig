@@ -17,10 +17,9 @@
                     </div>
 
                     <ul class="nav col-12 col-md-auto justify-content-center">
-                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">HOME</a></li>
-                        <li><a href="{{ path('app_contact') }}" class="nav-link px-2 text-light">CONTACT</a></li>
-                        <li><a href="{{ path('app_faq') }}" class="nav-link px-2 text-light">FAQ</a></li>
-                        <li><a href="{{ path('app_blogs') }}" class="nav-link px-2 text-light">BLOGS</a></li>
+                        <li><a href="{{ path('app_admin') }}" class="nav-link px-2 text-light">Users</a></li>
+                        <li><a href="{{ path('app_admin_order') }}" class="nav-link px-2 text-light">Orders</a></li>
+                        <li><a href="{{ path('app_main') }}" class="nav-link px-2 text-light">Products</a></li>
                     </ul>
 
                     <div class="d-flex justify-content-center">
@@ -36,35 +35,60 @@
     </header>
     <main>
         <div class="container">
-            <h1 class="head-text text-black">Admin Panel</h1>
+            <h1 class="head-text text-black">Users</h1>
             <br>
             <table class="table">
                 <thead>
                 <tr>
-                    <th scope="col">Product</th>
-                    <th scope="col">Price</th>
-                    <th scope="col">Amount</th>
+                    <th scope="col">user id</th>
                     <th scope="col">name</th>
-                    <th scope="col">Date</th>
-                    <th scope="col">Status</th>
+                    <th scope="col">email</th>
+                    <th scope="col">role</th>
+                    <th scope="col">detail/update</th>
+                    <th scope="col">delete</th>
+
                 </tr>
                 </thead>
                 <tbody>
-                {% for order in orders %}
-                    {% for orderLine in order.purchaseLines %}
-                        <tr>
-                            <td>
-                                <img src="{{ orderLine.product.image }}" alt="Parts Image"
-                                     style="width: 80px; height: 80px;">
-                            </td>
-                            <td>€ {{ orderLine.product.price }}</td>
-                            <td>{{ orderLine.quantity }}</td>
-                            <td>{{ orderLine.purchase.date.format('d-m-Y H:i:s') }}</td>
-                            <td>{{ orderLine.quantity }}</td>
-                            <td>{{ order.status }}</td>
-                        </tr>
-                    {% endfor %}
+                {% for user in users %}
+                    <tr>
+
+                        <td>
+{{ user.id }}
+                        </td>
+                        <td>
+                            {{ user.FirstName }}
+                        </td>
+                        <td>
+                            {{ user.email }}
+                        </td>
+                        <td>
+                            {{ user.roles|join(', ') }}
+                        </td>
+                        <td>
+                            <a href="{{ path('app_admin_detail', {'id': user.id}) }}">
+                                <button class="head-text btn" style="background-color: #331302FF;">
+                                    <i class="bi bi-binoculars"></i>
+                                    /
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                            </a>
+                        </td>
+
+                        <td>
+                            <a href="{{ path('app_admin_remove', {'id': user.id}) }}">
+                                <button class="head-text btn" style="background-color: #331302FF;">
+                                    <i class="bi bi-trash3"></i>
+                                    Delete
+                                </button>
+                            </a>
+                        </td>
+
+                    </tr>
+
                 {% endfor %}
+
+
                 </tbody>
             </table>
         </div>
@@ -74,100 +98,5 @@
 
 
 
-    <footer class="container-fluid py-5">
-        <div class="row justify-content-center">
-            <div class="col-6 col-md-2 mb-3">
-                <h5 class="head-text">Categorieën</h5>
-                <hr>
-                <ul class="nav flex-column ">
-                    <li class="nav-item mb-2 "><a href="{{ path('app_cilinder') }}" class="nav-link p-0 text-white ">Cilinder</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_krukas') }}"
-                                                 class="nav-link p-0 text-white">Krukas</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_carbratuer') }}" class="nav-link p-0 text-white">Carburateur
-                            en Inlaat</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_carter') }}"
-                                                 class="nav-link p-0 text-white">Carter</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_uitlaat') }}" class="nav-link p-0 text-white">Uitlaat</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_overbrenging') }}" class="nav-link p-0 text-white">Overbrenging</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_ontsteking') }}" class="nav-link p-0 text-white">Ontsteking</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_vertanding') }}" class="nav-link p-0 text-white">Vertanding</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_frame') }}" class="nav-link p-0 text-white">Framedelen</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_rem') }}"
-                                                 class="nav-link p-0 text-white">Remdelen</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_revisieset') }}" class="nav-link p-0 text-white">Revisiesets</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_onderhoud') }}" class="nav-link p-0 text-white">Onderhoud
-                            & olie</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_koppeling') }}" class="nav-link p-0 text-white">Koppeling</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_beplating') }}" class="nav-link p-0 text-white">Beplating</a>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="col-6 col-md-2 mb-3">
-                <h5 class="head-text">Informatie</h5>
-                <hr>
-                <ul class="nav flex-column">
-                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Algemene
-                            voorwaarden</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Retourneren</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Privacybeleid</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_faq') }}" class="nav-link p-0 text-white">Verzendmethode
-                            & Levertijd</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Klachten</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Contacteer
-                            ons</a></li>
-                </ul>
-            </div>
-
-            <div class="col-6 col-md-2 mb-3">
-                <h5 class="head-text">Bedrijfsinformatie</h5>
-                <hr>
-                <ul class="nav flex-column">
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Brasserskade
-                            1</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">2612
-                            CA Delft</a></li>
-                    <br>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">KVK:
-                            62307363</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">BTW:
-                            NL854758331B01</a></li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">Telefoon:
-                            085 060 1737</a>
-                    </li>
-                    <li class="nav-item mb-2"><a href="{{ path('app_contact') }}" class="nav-link p-0 text-white">E-mail:
-                            info@ZIP.nl</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="container">
-            <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
-                <p>© 2025 Company, Inc. All rights reserved.</p>
-                <ul class="list-unstyled d-flex">
-                    <li class="ms-3"><a class="link-body-emphasis" href="#" aria-label="Instagram">
-                            <svg class="bi" width="24" height="24">
-                                <use xlink:href="#instagram"></use>
-                            </svg>
-                        </a></li>
-                    <li class="ms-3"><a class="link-body-emphasis" href="#" aria-label="Facebook">
-                            <svg class="bi" width="24" height="24">
-                                <use xlink:href="#facebook"></use>
-                            </svg>
-                        </a></li>
-                </ul>
-            </div>
-        </div>
-    </footer>
+    <
 {% endblock %}
