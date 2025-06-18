@@ -11,6 +11,7 @@ class BlogsController extends AbstractController
     #[Route('/blogs', name: 'app_blogs')]
     public function index(): Response
     {
+
         return $this->render('blogs/index.html.twig', [
             'controller_name' => 'BlogsController',
         ]);
