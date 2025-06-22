@@ -19,7 +19,9 @@ class CheckoutController extends AbstractController
     public function index(Request $request, SessionInterface $session, EntityManagerInterface $entityManager, CartSessionStorage $cartSessionStorage, ProductsRepository $productsRepository): Response
     {
         $shoppingCart = $cartSessionStorage->getShoppingCart();
+        //this part send the will send product to the purchase table
         $order= new Purchase();
+        //you need to add the name of the table
         $form = $this->createForm(CheckoutType::class,$order);
 
         if ($this->getUser()) {
